@@ -108,16 +108,16 @@ export default function StudentSuccess() {
                     {featured.highlight} · in just {featured.timeframe}.
                   </p>
                 </div>
-                <div className="flex items-end justify-center gap-6 md:justify-end">
+                <div className="flex items-end justify-center gap-3 sm:gap-6 md:justify-end">
                   <div className="text-center">
-                    <p className="font-display text-5xl font-medium text-ivory/50">
+                    <p className="font-display text-3xl font-medium text-ivory/50 sm:text-5xl">
                       {featured.ratingBefore}
                     </p>
                     <p className="mt-1 text-xs uppercase tracking-wider text-ivory/50">Before</p>
                   </div>
-                  <TrendingUp className="mb-6 h-8 w-8 text-brass-light" />
+                  <TrendingUp className="mb-4 h-5 w-5 shrink-0 text-brass-light sm:mb-6 sm:h-8 sm:w-8" />
                   <div className="text-center">
-                    <p className="font-display text-6xl font-medium text-brass-light">
+                    <p className="font-display text-4xl font-medium text-brass-light sm:text-6xl">
                       {featured.ratingAfter}
                     </p>
                     <p className="mt-1 text-xs uppercase tracking-wider text-ivory/70">After</p>
