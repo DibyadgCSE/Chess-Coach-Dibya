@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Chess Coach Dibya — Design System
+  Palette: warm ivory canvas, deep "tournament green", warm ink, brass/gold accent.
+  Type: Fraunces (display serif) + Manrope (body grotesk).
+*/
+@theme {
+  /* Canvas & ink */
+  --color-ivory: #f6f3ec;
+  --color-ivory-deep: #efeae0;
+  --color-ink: #16140f;
+  --color-ink-soft: #3a352d;
+  --color-muted: #6b6357;
+
+  /* Brand greens (pro-board green, refined) */
+  --color-forest: #1b3a2f;
+  --color-forest-light: #244e3f;
+  --color-forest-deep: #122a22;
+
+  /* Brass / gold accent */
+  --color-brass: #b8965a;
+  --color-brass-light: #cdad75;
+
+  /* Lines */
+  --color-line: #e2dccf;
+
+  /* Fonts */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Easing for tasteful motion */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  /* Respect users who prefer less motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-px {
+  padding-inline: 1.5rem;
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+}
