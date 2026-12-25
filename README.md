@@ -1,8 +1,8 @@
 # ♟️ Chess Coach Dibya
 
-A premium, minimal, single-page personal brand and landing site for a chess coach — built with **Vite + React + TypeScript + Tailwind CSS v4** and subtle **Framer Motion** animations. Fully static, no backend: every contact action routes through a WhatsApp deep link.
+A premium, minimal, single-page personal brand and landing site for a chess coach — built with **Vite + React + TypeScript + Tailwind CSS v4** with no animation library. Fully static, no backend: the contact form writes a message and opens it in the visitor's email app or WhatsApp.
 
-Live sections: Hero → About → Student Success → Testimonials → Coaching Tracks → Final CTA → Footer, plus a floating mobile WhatsApp button.
+Live sections: Hero → Results → Reviews → Programs → About → Contact → Footer.
 
 ## Tech stack
 
@@ -11,7 +11,6 @@ Live sections: Hero → About → Student Success → Testimonials → Coaching 
 | Build tool | [Vite](https://vitejs.dev/) 6 |
 | UI | [React](https://react.dev/) 18 + TypeScript 5 |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) v4 (via `@tailwindcss/vite`) |
-| Animation | [Framer Motion](https://www.framer.com/motion/) |
 | Icons | [lucide-react](https://lucide.dev/) |
 
 ## Getting started
@@ -34,14 +33,11 @@ src/
 │   ├── Navbar.tsx
 │   ├── Hero.tsx
 │   ├── About.tsx
-│   ├── StudentSuccess.tsx
+│   ├── Results.tsx           # Rating chart, tournament results, photos
 │   ├── Testimonials.tsx
 │   ├── Coaching.tsx
-│   ├── FinalCTA.tsx
+│   ├── Contact.tsx           # Form that opens email or WhatsApp
 │   ├── Footer.tsx
-│   ├── WhatsAppButton.tsx
-│   ├── AnimatedStat.tsx      # Count-up stat animation
-│   ├── Reveal.tsx            # Scroll-in-view animation wrapper
 │   └── Logo.tsx
 └── data/
     ├── site.ts                # Contact info, socials, headline stats
@@ -65,9 +61,9 @@ src/
 
 Drop images into the `public/` folder and reference them by path:
 
-- **Hero portrait:** in `src/components/Hero.tsx`, replace the placeholder block with the commented `<img>` line.
-- **About photo:** same pattern in `src/components/About.tsx`.
-- **Student photos / gallery:** add to the `photo` fields in `students.ts` and wire the gallery grid in `StudentSuccess.tsx`.
+- **Hero photo:** `public/dibya-at-the-board.webp` (used in `Hero.tsx`, preloaded in `index.html`)
+- **About photo:** `public/dibya-with-trophies.webp`
+- **Prize photos:** the `photos` list in `Results.tsx`
 
 Use `loading="lazy"` on all below-the-fold images to keep the page fast.
 
@@ -76,6 +72,8 @@ Use `loading="lazy"` on all below-the-fold images to keep the page fast.
 ## Design system
 
 Colors and fonts are defined once in `src/index.css` under `@theme`:
-- **Canvas:** warm ivory · **Brand:** deep tournament green · **Accent:** brass/gold
-- **Fonts:** Fraunces (display serif) + Manrope (body), loaded in `index.html`
+- **Surfaces:** cool off-white, pale board-square green, deep forest
+- **Accent:** board green, used for the main action and the leading result
+- **Fonts:** Bricolage Grotesque (headlines) + Instrument Sans (body), bundled through Fontsource
 
+The rating chart covers 400 to 2200. If a student goes outside that range, change `MIN` or `FILES` in `Results.tsx`.

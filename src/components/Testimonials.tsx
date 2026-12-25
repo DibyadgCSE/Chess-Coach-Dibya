@@ -1,41 +1,55 @@
-import { Quote } from "lucide-react";
-import Reveal from "./Reveal";
-import { testimonials } from "../data/testimonials";
+import { useState } from "react";
+import { testimonials, type Testimonial } from "../data/testimonials";
+
+function Review({ t }: { t: Testimonial }) {
+  const [full, setFull] = useState(false);
+  const text = full || !t.excerpt ? t.quote : t.excerpt;
+
+  return (
+    <figure>
+      <blockquote className="whitespace-pre-line text-lg leading-7">“{text}”</blockquote>
+      {t.excerpt && (
+        <button
+          type="button"
+          onClick={() => setFull((v) => !v)}
+          aria-expanded={full}
+          className="mt-2 min-h-11 font-medium text-board underline-offset-4 hover:underline"
+        >
+          {full ? "Show less" : "Read the full review"}
+        </button>
+      )}
+      <figcaption className="mt-3 text-[0.9375rem] leading-6">
+        <span className="font-medium">{t.name}</span>
+        <span className="block text-muted">{t.role}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+const groups = [
+  { from: "parent", title: "Parents" },
+  { from: "student", title: "Adult students" },
+] as const;
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="container-px mx-auto max-w-6xl scroll-mt-24 py-24 md:py-32">
-      <Reveal>
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass">
-            In their words
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-medium tracking-tight text-ink md:text-[2.6rem]">
-            Trusted by students &amp; parents alike.
-          </h2>
+    <section id="reviews" className="bg-square/50 py-20 md:py-28">
+      <div className="wrap">
+        <h2 className="heading">What parents and adult students say</h2>
+        <div className="mt-12 grid gap-16 lg:grid-cols-2 lg:gap-20">
+          {groups.map((g) => (
+            <div key={g.from}>
+              <h3 className="border-b border-ink/15 pb-3 font-display text-xl font-medium leading-7">{g.title}</h3>
+              <div className="mt-8 space-y-12">
+                {testimonials
+                  .filter((t) => t.from === g.from)
+                  .map((t) => (
+                    <Review key={t.name} t={t} />
+                  ))}
+              </div>
+            </div>
+          ))}
         </div>
-      </Reveal>
-
-      <div className="mt-14 grid gap-5 md:grid-cols-2">
-        {testimonials.map((t, i) => (
-          <Reveal key={t.name} delay={(i % 2) * 0.08}>
-            <figure className="flex h-full flex-col rounded-2xl border border-line bg-ivory p-7 md:p-8">
-              <Quote className="h-7 w-7 text-brass/60" aria-hidden />
-              <blockquote className="mt-4 flex-1 font-display text-lg leading-relaxed text-ink md:text-xl">
-                “{t.quote}”
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-forest/10 font-display text-lg font-medium text-forest">
-                  {t.name.charAt(0)}
-                </span>
-                <span>
-                  <span className="block font-semibold text-ink">{t.name}</span>
-                  <span className="block text-sm text-muted">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
       </div>
     </section>
   );
