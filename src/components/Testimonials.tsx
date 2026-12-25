@@ -21,7 +21,7 @@ export default function Testimonials() {
           <Reveal key={t.name} delay={(i % 2) * 0.08}>
             <figure className="flex h-full flex-col rounded-2xl border border-line bg-ivory p-7 md:p-8">
               <Quote className="h-7 w-7 text-brass/60" aria-hidden />
-              <blockquote className="mt-4 flex-1 font-display text-lg leading-relaxed text-ink md:text-xl">
+              <blockquote className="mt-4 flex-1 whitespace-pre-line font-display text-lg leading-relaxed text-ink md:text-xl">
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">

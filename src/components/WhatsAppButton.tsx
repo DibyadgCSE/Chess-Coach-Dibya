@@ -4,7 +4,7 @@ import { whatsappLink } from "../data/site";
 interface WhatsAppButtonProps {
   label?: string;
   message?: string;
-  variant?: "solid" | "outline" | "ghost";
+  variant?: "solid" | "brass" | "outline" | "ghost";
   className?: string;
 }
 
@@ -17,6 +17,8 @@ const base =
 const variants = {
   solid:
     "bg-forest text-ivory hover:bg-forest-light shadow-[0_8px_30px_-12px_rgba(27,58,47,0.6)] hover:-translate-y-0.5",
+  // For use on dark forest backgrounds, where "solid" would disappear.
+  brass: "bg-brass text-ink hover:bg-brass-light hover:-translate-y-0.5",
   outline:
     "border border-forest/30 text-forest hover:border-forest hover:bg-forest/5",
   ghost: "text-forest hover:text-brass",
