@@ -27,7 +27,7 @@ export default function FinalCTA() {
             <div className="mt-9 flex justify-center">
               <WhatsAppButton
                 label="Start the conversation"
-                className="bg-brass text-ink hover:bg-brass-light"
+                variant="brass"
               />
             </div>
           </div>
