@@ -1,57 +1,41 @@
-import { Check } from "lucide-react";
-import Reveal from "./Reveal";
-import WhatsAppButton from "./WhatsAppButton";
 import { coachingTracks } from "../data/content";
 
-export default function Coaching() {
+export default function Coaching({ onChoose }: { onChoose: (program: string) => void }) {
   return (
-    <section
-      id="coaching"
-      className="scroll-mt-24 border-y border-line bg-ivory-deep/40 py-24 md:py-32"
-    >
-      <div className="container-px mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass">
-              How we work together
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-medium tracking-tight text-ink md:text-[2.6rem]">
-              A path for every player.
-            </h2>
-            <p className="mt-4 text-lg text-ink-soft">
-              One-to-one online or in person. Pick the track that fits where you
-              are — we'll shape it around your real games.
-            </p>
-          </div>
-        </Reveal>
+    <section id="programs" className="py-20 md:py-28">
+      <div className="wrap">
+        <h2 className="heading">Three ways to work together</h2>
+        <p className="mt-4 max-w-[38rem] text-lg leading-7 text-ink-soft">
+          All lessons are one-to-one, online or in person. Pick the closest fit and we'll shape it
+          around your real games.
+        </p>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {coachingTracks.map((track, i) => (
-            <Reveal key={track.title} delay={i * 0.08}>
-              <div className="flex h-full flex-col rounded-2xl border border-line bg-ivory p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brass/50 hover:shadow-[0_24px_60px_-32px_rgba(22,20,15,0.4)]">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brass">
-                  {track.forWhom}
-                </p>
-                <h3 className="mt-3 font-display text-xl font-medium text-ink">{track.title}</h3>
-                <p className="mt-3 text-ink-soft">{track.description}</p>
-                <ul className="mt-6 flex-1 space-y-3">
+        <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
+          {coachingTracks.map((track) => (
+            <li key={track.title} className="grid gap-6 py-10 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12">
+              <div>
+                <h3 className="font-display text-2xl font-medium leading-8">{track.title}</h3>
+                <p className="mt-1 text-[0.9375rem] leading-6 text-muted">{track.forWhom}</p>
+              </div>
+              <div>
+                <p className="max-w-[36rem] text-lg leading-7">{track.description}</p>
+                <ul className="mt-4 space-y-1 text-[0.9375rem] leading-6 text-ink-soft">
                   {track.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
-                      {p}
-                    </li>
+                    <li key={p}>{p}</li>
                   ))}
                 </ul>
-                <WhatsAppButton
-                  variant="outline"
-                  label="Enquire about this track"
-                  message={`Hi Dibya, I'm interested in the "${track.title}" coaching track.`}
-                  className="mt-7 w-full text-sm"
-                />
               </div>
-            </Reveal>
+              <a
+                href="#contact"
+                onClick={() => onChoose(track.title)}
+                aria-label={`Ask about ${track.title}`}
+                className="btn self-start justify-self-start border border-ink/25 hover:bg-square"
+              >
+                Ask about this
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

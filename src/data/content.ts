@@ -8,15 +8,14 @@ export interface Credential {
 }
 
 export const credentials: Credential[] = [
-  { label: "FIDE Rating", detail: "2000+" },
-  { label: "Experience", detail: "10+ Years" },
-  { label: "Country Rank", detail: "52" },
+  { label: "FIDE rating", detail: "2000+" },
+  { label: "Experience", detail: "10+ years" },
+  { label: "Country rank", detail: "52" },
   { label: "Championships", detail: "7+" },
 ];
 
 export const about = {
-  eyebrow: "About Dibya",
-  heading: "A competitive player who coaches from experience.",
+  heading: "A competitive player who coaches from experience",
   // Wrap phrases in **double asterisks** to render them bold (see About.tsx).
   paragraphs: [
     "I'm Dibya, a 2000+ FIDE-rated chess player with years of competitive tournament experience. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **District Champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
@@ -52,6 +51,6 @@ export const coachingTracks: CoachingTrack[] = [
     forWhom: "Returning & ambitious adults",
     description:
       "Break long-standing plateaus with a focused, time-efficient plan built around your real games.",
-    points: ["Game based diagnosis", "Time smart study plan", "Realistic rating roadmap"],
+    points: ["Game-based diagnosis", "Time-smart study plan", "Realistic rating roadmap"],
   },
 ];

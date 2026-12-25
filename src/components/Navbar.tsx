@@ -1,83 +1,62 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import WhatsAppButton from "./WhatsAppButton";
 
 const links = [
-  { href: "#about", label: "About" },
   { href: "#results", label: "Results" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#coaching", label: "Coaching" },
+  { href: "#reviews", label: "Reviews" },
+  { href: "#programs", label: "Programs" },
+  { href: "#about", label: "About" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-[var(--ease-out-soft)] ${
-        scrolled
-          ? "border-b border-line/70 bg-ivory/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
-      <nav className="container-px mx-auto flex max-w-6xl items-center justify-between py-4">
+    <header className="on-forest fixed inset-x-0 top-0 z-50 bg-forest text-chalk">
+      <nav className="wrap flex h-16 items-center justify-between gap-2" aria-label="Main">
         <Logo />
 
-        <div className="hidden items-center gap-8 md:flex">
-          <ul className="flex items-center gap-7 text-sm font-medium text-ink-soft">
+        <div className="flex items-center gap-2 lg:gap-8">
+          <ul className="hidden items-center gap-8 text-[0.9375rem] lg:flex">
             {links.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="relative transition-colors hover:text-forest after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-brass after:transition-all after:duration-300 hover:after:w-full"
-                >
+                <a href={l.href} className="underline-offset-8 hover:underline">
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <WhatsAppButton label="Book a session" className="px-5 py-2.5 text-sm" />
+          <a
+            href="#contact"
+            className="btn hidden min-h-9 bg-chalk px-3 text-sm text-ink hover:bg-white min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
+          >
+            <span className="sm:hidden">Free chat</span>
+            <span className="hidden sm:inline">Free first chat</span>
+          </a>
+          <button
+            type="button"
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-lg lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
+          </button>
         </div>
-
-        <button
-          className="grid h-10 w-10 place-items-center rounded-lg text-forest md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="border-t border-line bg-ivory/95 backdrop-blur-md md:hidden">
-          <ul className="container-px mx-auto flex max-w-6xl flex-col gap-1 py-4 text-ink-soft">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-2 py-3 font-medium transition-colors hover:bg-forest/5 hover:text-forest"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-2">
-              <WhatsAppButton label="Book a session" className="w-full" />
+        <ul id="mobile-menu" className="wrap flex flex-col border-y border-chalk/15 py-2 lg:hidden">
+          {[...links, { href: "#contact", label: "Free first chat" }].map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={() => setOpen(false)} className="flex h-12 items-center text-lg">
+                {l.label}
+              </a>
             </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
       )}
     </header>
   );

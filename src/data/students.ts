@@ -27,7 +27,7 @@ export const students: Student[] = [
     ratingAfter: 1912,
     ratingSystem: "USCF",
     timeframe: "2 Years",
-    highlight: "Multiple Times USCF Tournament Champion",
+    highlight: "Multiple-time US Chess tournament champion",
     featured: true,
   },
   {
@@ -37,7 +37,7 @@ export const students: Student[] = [
     ratingAfter: 1322,
     ratingSystem: "USCF",
     timeframe: "7 Months",
-    highlight: "National K-6 U800 Champion",
+    highlight: "National K-6 U800 champion",
   },
   {
     name: "Anindya Rrick Digbijoy",
@@ -46,7 +46,7 @@ export const students: Student[] = [
     ratingAfter: 1906,
     ratingSystem: "FIDE",
     timeframe: "10 Months",
-    highlight: "Under-12 National 3rd Place",
+    highlight: "Under-12 National 3rd place",
   },
   {
     name: "Jacob Hanna",
@@ -55,7 +55,7 @@ export const students: Student[] = [
     ratingAfter: 2032,
     ratingSystem: "Chess.com",
     timeframe: "2 Months",
-    highlight: "Broke 2000 Rating Barrier",
+    highlight: "Broke the 2000 barrier",
   },
   {
     name: "Sebastian K.",
@@ -64,7 +64,7 @@ export const students: Student[] = [
     ratingAfter: 877,
     ratingSystem: "USCF",
     timeframe: "3 Months",
-    highlight: "First Tournament Win",
+    highlight: "First tournament win",
   },
   {
     name: "Agata Shymanski",
@@ -73,7 +73,7 @@ export const students: Student[] = [
     ratingAfter: 1050,
     ratingSystem: "Chess.com",
     timeframe: "3 Months",
-    highlight: "Rapid Rating Doubled",
+    highlight: "Nearly doubled rapid rating",
   },
 
 ];
@@ -88,12 +88,12 @@ export interface Tournament {
 
 export const tournaments: Tournament[] = [
 
-  { student: "Ayush A.", event: " Regional U-1300 Open", result: "🥇 1st place", year: 2026 },
-  { student: "Anindya R. D.", event: "National U-12", result: " 🥉 3rd Place", year: 2025 },
-  { student: "Chauncey R", event: "Texas Tuesday Night Swiss", result: "🥇 1st place", year: 2026 },
-  { student: "Sebastian K.", event: "K-800 Championship ", result: " 🥈 2nd Place", year: 2025 },
-  { student: "Chauncey R", event: "US Chess MSA Round Robin", result: "🥇 1st place", year: 2025 },
-  { student: "Jacob H.", event: "City Club Championship", result: "🥇 1st place", year: 2026 },
+  { student: "Ayush A.", event: "Regional U-1300 Open", result: "1st place", year: 2026 },
+  { student: "Anindya R. D.", event: "National U-12", result: "3rd place", year: 2025 },
+  { student: "Chauncey R", event: "Texas Tuesday Night Swiss", result: "1st place", year: 2026 },
+  { student: "Sebastian K.", event: "K-800 Championship", result: "2nd place", year: 2025 },
+  { student: "Chauncey R", event: "US Chess MSA Round Robin", result: "1st place", year: 2025 },
+  { student: "Jacob H.", event: "City Club Championship", result: "1st place", year: 2026 },
 
 
 ];

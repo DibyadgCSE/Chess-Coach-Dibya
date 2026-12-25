@@ -1,58 +1,74 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
 
 /*
-  Chess Coach Dibya — Design System
-  Palette: warm ivory canvas, deep "tournament green", warm ink, brass/gold accent.
-  Type: Fraunces (display serif) + Manrope (body grotesk).
+  Chess Coach Dibya design system
+  World: the US tournament hall, its green and white vinyl boards and wall charts.
+  Type: Bricolage Grotesque (headlines) + Instrument Sans (everything else).
 */
 @theme {
-  /* Canvas & ink */
-  --color-ivory: #f6f3ec;
-  --color-ivory-deep: #efeae0;
-  --color-ink: #16140f;
-  --color-ink-soft: #3a352d;
-  --color-muted: #6b6357;
+  /* Surfaces */
+  --color-paper: #f8faf6;
+  --color-card: #ffffff;
+  --color-square: #dce8d7;
+  --color-forest: #143528;
+  --color-forest-raised: #1d4435;
 
-  /* Brand greens (pro-board green, refined) */
-  --color-forest: #1b3a2f;
-  --color-forest-light: #244e3f;
-  --color-forest-deep: #122a22;
+  /* Text on light */
+  --color-ink: #14211a;
+  --color-ink-soft: #47554c;
+  --color-muted: #5f6b63;
 
-  /* Brass / gold accent */
-  --color-brass: #b8965a;
-  --color-brass-light: #cdad75;
+  /* Text on forest */
+  --color-chalk: #f3f6ef;
+  --color-chalk-soft: #b9c8bd;
 
-  /* Lines */
-  --color-line: #e2dccf;
+  /* Accent: board green */
+  --color-board: #1f7a4a;
+  --color-board-dark: #18633c;
 
-  /* Fonts */
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Easing for tasteful motion */
-  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: var(--ease-out);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-board);
+    outline-offset: 2px;
+  }
+
+  .on-forest :focus-visible {
+    outline-color: var(--color-chalk);
   }
 
   ::selection {
-    background-color: var(--color-brass);
-    color: var(--color-ink);
+    background-color: var(--color-board);
+    color: #ffffff;
   }
 
-  /* Respect users who prefer less motion */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -60,15 +76,57 @@
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
-@utility container-px {
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
   padding-inline: 1.5rem;
   @media (min-width: 768px) {
     padding-inline: 2.5rem;
   }
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  @media (min-width: 768px) {
+    font-size: 2.75rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition-property: color, background-color, border-color, transform;
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(20 33 26 / 0.45);
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.5rem;
 }

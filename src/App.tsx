@@ -1,38 +1,29 @@
-import { MessageCircle } from "lucide-react";
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import StudentSuccess from "./components/StudentSuccess";
+import Results from "./components/Results";
 import Testimonials from "./components/Testimonials";
 import Coaching from "./components/Coaching";
-import FinalCTA from "./components/FinalCTA";
+import About from "./components/About";
+import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { whatsappLink } from "./data/site";
 
 export default function App() {
+  // Choosing a program pre-selects it in the contact form.
+  const [program, setProgram] = useState("");
+
   return (
     <>
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <StudentSuccess />
+        <Results />
         <Testimonials />
-        <Coaching />
-        <FinalCTA />
+        <Coaching onChoose={setProgram} />
+        <About />
+        <Contact program={program} onProgramChange={setProgram} />
       </main>
       <Footer />
-
-      {/* Floating WhatsApp action — mobile only, always within thumb's reach */}
-      <a
-        href={whatsappLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Message me on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-forest text-ivory shadow-[0_12px_30px_-8px_rgba(27,58,47,0.7)] transition-transform duration-300 hover:scale-105 md:hidden"
-      >
-        <MessageCircle className="h-6 w-6" />
-      </a>
     </>
   );
 }

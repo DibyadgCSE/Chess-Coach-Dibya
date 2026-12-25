@@ -1,4 +1,3 @@
-import { Mail } from "lucide-react";
 import Logo from "./Logo";
 import { site } from "../data/site";
 
@@ -11,53 +10,26 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-ivory-deep/50">
-      <div className="container-px mx-auto flex max-w-6xl flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between">
-        <div className="max-w-xs">
-          <Logo />
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            Personal chess coaching for players who are serious about getting
-            better — one focused idea at a time.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Play &amp; follow</p>
-            <ul className="mt-4 space-y-2.5">
-              {socialLinks.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-ink-soft transition-colors hover:text-forest"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Get in touch</p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-forest"
-            >
-              <Mail className="h-4 w-4" />
-              {site.email}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-line">
-        <div className="container-px mx-auto flex max-w-6xl flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.brand}. All rights reserved.</p>
-          <p>Made with focus, one move at a time.</p>
-        </div>
+    <footer className="on-forest border-t border-chalk/15 bg-forest text-chalk">
+      <div className="wrap flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+        <Logo />
+        <ul className="flex flex-wrap gap-x-8 text-[0.9375rem]">
+          {socialLinks.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-chalk-soft">
+          © {new Date().getFullYear()} {site.brand}
+        </p>
       </div>
     </footer>
   );

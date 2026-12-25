@@ -22,14 +22,19 @@ export const site = {
 
   // Headline stats shown in the hero / success banner.
   stats: [
-    { value: "10+", label: "Years Experience" },
-    { value: "150+", label: "Students mentored" },
-    { value: "4,800+", label: "Rating points gained" },
-    { value: "60+", label: "Tournament podiums" },
+    { value: "10+", label: "years of experience" },
+    { value: "150+", label: "students mentored" },
+    { value: "4,800+", label: "rating points gained" },
+    { value: "60+", label: "tournament podiums" },
   ],
 } as const;
 
 /** Builds a wa.me deep link with a pre-filled message. */
 export function whatsappLink(message: string = site.whatsappMessage): string {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Builds a mailto link with a pre-filled subject and message. */
+export function emailLink(message: string): string {
+  return `mailto:${site.email}?subject=${encodeURIComponent("Chess coaching")}&body=${encodeURIComponent(message)}`;
 }
