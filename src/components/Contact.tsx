@@ -38,7 +38,7 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
   ]
     .filter(Boolean)
     .join("\n");
-  const message = `Hi Dibya, I'd like to have a free first chat about chess coaching.\n\n${details}`;
+  const message = `Hi Dibya, I'd like to talk about chess coaching.\n\n${details}`;
 
   const label = "mb-2 block text-[0.9375rem] font-medium leading-5";
 
@@ -48,8 +48,8 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
         <div>
           <h2 className="heading">Tell me about your chess</h2>
           <p className="mt-4 max-w-[30rem] text-lg leading-7 text-chalk-soft">
-            We'll talk about where you are and where you want to be. The first conversation is free,
-            with no commitment.
+            Send me a message and we'll talk about your child's goals, or your own, and what kind of
+            coaching would help.
           </p>
           <p className="mt-4 max-w-[30rem] text-lg leading-7 text-chalk-soft">
             I teach online from Bangladesh, so include your time zone and we'll look for hours that

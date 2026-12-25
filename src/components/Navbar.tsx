@@ -29,10 +29,9 @@ export default function Navbar() {
           </ul>
           <a
             href="#contact"
-            className="btn hidden min-h-9 bg-chalk px-3 text-sm text-ink hover:bg-white min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
+            className="btn hidden min-h-9 gap-1 bg-chalk px-3 text-sm text-ink hover:bg-white min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
           >
-            <span className="sm:hidden">Free chat</span>
-            <span className="hidden sm:inline">Free first chat</span>
+            Message<span className="hidden sm:inline">Dibya</span>
           </a>
           <button
             type="button"
@@ -49,7 +48,7 @@ export default function Navbar() {
 
       {open && (
         <ul id="mobile-menu" className="wrap flex flex-col border-y border-chalk/15 py-2 lg:hidden">
-          {[...links, { href: "#contact", label: "Free first chat" }].map((l) => (
+          {[...links, { href: "#contact", label: "Contact" }].map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setOpen(false)} className="flex h-12 items-center text-lg">
                 {l.label}

@@ -12,11 +12,11 @@ export default function Hero() {
             </h1>
             <p className="mt-6 max-w-[30rem] lg:max-xl:max-w-[26rem] text-lg leading-7 text-chalk-soft">
               One-to-one online lessons for US juniors and adults, built around your own games by a
-              2000+ FIDE rated player. The first conversation is free.
+              2000+ FIDE rated player.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className="btn bg-chalk text-ink hover:bg-white">
-                Start with a free chat
+                Talk about your goals
               </a>
               <a href="#results" className="btn border border-chalk/30 hover:bg-forest-raised">
                 See student results
