@@ -179,7 +179,7 @@ export default function Results() {
 
         <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
-            <h3 className="font-display text-2xl font-medium leading-8">Recent tournament results</h3>
+            <h3 className="font-display text-2xl font-medium leading-8">Tournament results</h3>
             {tournamentGroups.map((g) => (
               <div key={g.title} className="mt-6">
                 <h4 className="text-[0.9375rem] font-medium leading-6 text-board">{g.title}</h4>
