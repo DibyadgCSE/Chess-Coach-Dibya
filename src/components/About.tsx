@@ -17,7 +17,7 @@ function renderRich(text: string) {
 
 export default function About() {
   return (
-    <section id="about" className="py-16 md:py-28">
+    <section id="about" className="band">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
         <img
           src="/dibya-with-trophies.webp"
@@ -29,7 +29,7 @@ export default function About() {
         />
         <div>
           <h2 className="heading">{about.heading}</h2>
-          <div className="mt-6 space-y-4 text-lg leading-7 text-ink-soft">
+          <div className="mt-6 space-y-4 text-lg leading-7 text-soft">
             {about.paragraphs.map((p) => (
               <p key={p}>{renderRich(p)}</p>
             ))}

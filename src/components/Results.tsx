@@ -1,72 +1,15 @@
-import { students, tournaments, type Student } from "../data/students";
-
-/*
-  The rating chart is a chessboard. Each file is 200 points wide, the width of a
-  US Chess rating class, and each student is an arrow from start to current rating.
-*/
-const MIN = 400;
-const FILE = 200;
-const FILES = 9; // 400 to 2200
-const files = Array.from({ length: FILES }, (_, i) => MIN + i * FILE);
-const pos = (rating: number) => ((rating - MIN) / (FILE * FILES)) * 100;
+import { students, tournaments } from "../data/students";
 
 const systemName = { USCF: "US Chess", FIDE: "FIDE", "Chess.com": "Chess.com", Lichess: "Lichess" };
-const GRID = "lg:grid lg:grid-cols-[14rem_1fr_9rem] lg:gap-x-6";
 
-function RatingRow({ s, row }: { s: Student; row: number }) {
-  const start = pos(s.ratingBefore);
-  const end = pos(s.ratingAfter);
-  const context = `${systemName[s.ratingSystem]}, ${s.timeframe.toLowerCase()}`;
-  const lead = Boolean(s.featured);
-
-  return (
-    <li className={`${GRID} lg:items-center`}>
-      <div className="flex items-end justify-between gap-4 pb-2 lg:block lg:pb-0">
-        <div>
-          <h3 className="font-medium leading-5">{s.name}</h3>
-          <p className="mt-0.5 text-sm leading-5 text-muted">{s.highlight}</p>
-        </div>
-        <p className="shrink-0 text-right text-sm leading-5 lg:hidden">
-          <span className="block font-medium tabular-nums">+{s.ratingAfter - s.ratingBefore}</span>
-          <span className="text-muted">{context}</span>
-        </p>
-      </div>
-
-      <div className="relative">
-        <div className="grid grid-cols-9" aria-hidden>
-          {files.map((f, i) => (
-            <span key={f} className={`h-10 lg:h-[4.5rem] ${(i + row) % 2 ? "bg-square" : "bg-card"}`} />
-          ))}
-        </div>
-        <p className="sr-only">
-          {systemName[s.ratingSystem]} rating from {s.ratingBefore} to {s.ratingAfter}
-        </p>
-        <div
-          aria-hidden
-          className={`absolute inset-y-0 flex items-center ${lead ? "text-board" : "text-ink-soft"}`}
-          style={{ left: `${start}%`, width: `${end - start}%` }}
-        >
-          <span className="absolute left-0 h-3 w-3 -translate-x-1/2 rounded-full bg-current" />
-          <span className={`mr-2 w-full bg-current ${lead ? "h-2" : "h-1"}`} />
-          <svg viewBox="0 0 12 16" className="absolute right-0 h-4 w-3">
-            <path d="M0 0 12 8 0 16Z" fill="currentColor" />
-          </svg>
-          <span className="absolute right-full mr-2 text-xs lg:mr-3 lg:text-sm tabular-nums text-ink-soft">{s.ratingBefore}</span>
-          <span className="absolute left-full ml-1 text-xs font-medium tabular-nums text-ink lg:ml-2 lg:text-base">
-            {s.ratingAfter}
-          </span>
-        </div>
-      </div>
-
-      <p className="hidden text-right lg:block">
-        <span className={`block font-display text-2xl font-medium leading-7 tabular-nums ${lead ? "text-board" : ""}`}>
-          +{s.ratingAfter - s.ratingBefore}
-        </span>
-        <span className="text-sm leading-5 text-muted">{context}</span>
-      </p>
-    </li>
-  );
-}
+// US Chess rating classes, 200 points each, for the featured student's climb.
+const classes = [
+  { name: "Class D", from: 1200 },
+  { name: "Class C", from: 1400 },
+  { name: "Class B", from: 1600 },
+  { name: "Class A", from: 1800 },
+];
+const pos = (rating: number) => ((rating - 1200) / 800) * 100;
 
 const photos = [
   { src: "/prize-1.webp", alt: "Student wearing a medal beside a US Chess Federation banner" },
@@ -74,38 +17,78 @@ const photos = [
 ];
 
 export default function Results() {
+  const lead = students.find((s) => s.featured)!;
+  const rest = students
+    .filter((s) => !s.featured)
+    .sort((a, b) => b.ratingAfter - b.ratingBefore - (a.ratingAfter - a.ratingBefore));
+
   return (
-    <section id="results" className="py-16 md:py-28">
+    <section id="results" className="band border-t border-ink/10">
       <div className="wrap">
-        <h2 className="heading max-w-[24ch]">Where six students started and where they are now</h2>
-        <p className="mt-4 max-w-[38rem] text-lg leading-7 text-ink-soft">
-          Every square is 200 points, the width of a US Chess rating class. Chauncey crossed three
-          of those lines, from Class D to Class&nbsp;A.
+        <h2 className="heading max-w-[20ch]">Chauncey went from Class D to Class A in two years</h2>
+        <p className="mt-4 max-w-[38rem] text-lg leading-7 text-soft">
+          He started at {lead.ratingBefore} US Chess and has reached {lead.ratingAfter}, winning
+          several US Chess tournaments along the way.
         </p>
 
-        <ol className="mt-12 space-y-6 lg:space-y-0">
-          {[...students]
-            .sort((a, b) => b.ratingAfter - b.ratingBefore - (a.ratingAfter - a.ratingBefore))
-            .map((s, i) => (
-              <RatingRow key={s.name} s={s} row={i} />
-            ))}
-        </ol>
-        <div className={`${GRID} mt-2 text-xs tabular-nums text-muted`} aria-hidden>
-          <div className="grid grid-cols-9 lg:col-start-2">
-            {files.map((f) => (
-              <span key={f}>{f}</span>
+        <div className="relative mt-12 h-56 sm:h-64">
+          <p className="sr-only">
+            US Chess rating from {lead.ratingBefore} to {lead.ratingAfter}
+          </p>
+          <div className="grid h-full grid-cols-4" aria-hidden>
+            {classes.map((c, i) => (
+              <div key={c.name} className={`flex flex-col justify-end p-2 sm:p-3 ${i % 2 ? "bg-tint" : "bg-[#dfe7f3]"}`}>
+                <span className="text-xs font-medium leading-4 sm:text-sm sm:leading-5">{c.name}</span>
+                <span className="text-xs leading-4 tabular-nums text-muted sm:text-sm sm:leading-5">{c.from}</span>
+              </div>
             ))}
           </div>
+          <div aria-hidden className="absolute top-[45%]" style={{ left: `${pos(lead.ratingBefore)}%`, right: `${100 - pos(lead.ratingAfter)}%` }}>
+            <span className="absolute inset-x-0 h-1 -translate-y-1/2 bg-pen" />
+            <span className="absolute left-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-pen bg-white" />
+            <span className="absolute right-0 h-4 w-4 -translate-y-1/2 translate-x-1/2 rounded-full bg-pen" />
+            <span className="absolute bottom-4 left-0 -translate-x-1/2 text-xl font-medium leading-7 tabular-nums sm:text-2xl">{lead.ratingBefore}</span>
+            <span className="absolute bottom-5 right-0 translate-x-[12%] text-3xl sm:translate-x-1/3 font-medium leading-9 tabular-nums text-pen sm:text-5xl sm:leading-[3.25rem]">
+              {lead.ratingAfter}
+              {/* Circled by hand, the way a player marks the key moment. */}
+              <svg viewBox="0 0 160 80" preserveAspectRatio="none" className="absolute -inset-x-4 -inset-y-1 h-[calc(100%+0.5rem)] w-[calc(100%+2rem)]" fill="none">
+                <path d="M96 5C48 1 6 16 5 40c-1 25 41 36 80 35 40-1 70-15 70-37C155 15 112 3 62 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              </svg>
+            </span>
+          </div>
         </div>
-        <p className="mt-6 max-w-[42rem] text-sm leading-5 text-muted lg:ml-62">
+
+        <h3 className="mt-16 text-2xl font-medium leading-8">Five more students</h3>
+        <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+          {rest.map((s) => (
+            <li key={s.name} className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-3 md:grid-cols-[1fr_1.4fr_11rem_4rem] md:gap-x-6">
+              <p className="font-medium leading-6">{s.name}</p>
+              <p className="text-right text-lg leading-6 tabular-nums md:order-3">
+                <span className="text-muted">{s.ratingBefore}</span>
+                <span className="mx-2 text-muted" aria-label="to">→</span>
+                <span className="font-medium">{s.ratingAfter}</span>
+              </p>
+              <p className="text-[0.9375rem] leading-6 text-soft md:order-2">
+                {s.highlight}
+                <span className="block text-sm leading-5 text-muted">
+                  {systemName[s.ratingSystem]}, {s.timeframe.toLowerCase()}
+                </span>
+              </p>
+              <p className="self-start text-right leading-6 tabular-nums text-soft md:order-4 md:self-center">
+                +{s.ratingAfter - s.ratingBefore}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 max-w-[42rem] text-sm leading-5 text-muted">
           US Chess, FIDE and Chess.com ratings use different scales, so compare each player with
           their own start. Progress depends on practice and how often you play.
         </p>
 
-        <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <h3 className="font-display text-2xl font-medium leading-8">Recent tournament results</h3>
-            <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+            <h3 className="text-2xl font-medium leading-8">Recent tournament results</h3>
+            <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
               {tournaments.map((t) => (
                 <li key={`${t.student}-${t.event}`} className="flex items-baseline justify-between gap-4 py-3">
                   <div>
@@ -114,20 +97,14 @@ export default function Results() {
                       {t.student}, {t.year}
                     </p>
                   </div>
-                  <p className="shrink-0 text-sm font-medium">{t.result}</p>
+                  <p className="shrink-0 text-[0.9375rem] font-medium">{t.result}</p>
                 </li>
               ))}
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-3 self-start">
             {photos.map((p) => (
-              <img
-                key={p.src}
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-lg object-cover object-[50%_30%]"
-              />
+              <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover object-[50%_30%]" />
             ))}
           </div>
         </div>

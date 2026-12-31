@@ -32,6 +32,7 @@ src/
 ├── components/
 │   ├── Navbar.tsx
 │   ├── Hero.tsx
+│   ├── Position.tsx          # The solvable position in the hero
 │   ├── About.tsx
 │   ├── Results.tsx           # Rating chart, tournament results, photos
 │   ├── Testimonials.tsx
@@ -73,8 +74,10 @@ Use `loading="lazy"` on all below-the-fold images to keep the page fast.
 ## Design system
 
 Colors and fonts are defined once in `src/index.css` under `@theme`:
-- **Surfaces:** cool off-white, pale board-square green, deep forest
-- **Accents:** gold for the main action on dark green, board green on light backgrounds
-- **Fonts:** Bricolage Grotesque (headlines) + Instrument Sans (body), bundled through Fontsource
+- **Idea:** the tournament scoresheet, its yellow carbon copy and a blue pen
+- **Accent:** pen blue, for the main action and the leading result
+- **Fonts:** Schibsted Grotesk, with Nanum Pen Script only for moves on the scoresheet
 
-The rating chart covers 400 to 2200. If a student goes outside that range, change `MIN` or `FILES` in `Results.tsx`.
+The hero position is in `Position.tsx`. Its legal moves are written in by hand, so changing the position means updating them too. The featured climb in `Results.tsx` covers US Chess 1200 to 2000.
+
+Chess pieces by Colin M.L. Burnett, BSD license.

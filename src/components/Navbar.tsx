@@ -14,7 +14,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="on-forest fixed inset-x-0 top-0 z-50 bg-forest text-chalk">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/15 bg-copy">
       <nav className="wrap flex h-16 items-center justify-between gap-2" aria-label="Main">
         <Wordmark />
 
@@ -30,7 +30,7 @@ export default function Navbar() {
           </ul>
           <a
             href="#contact"
-            className="btn hidden min-h-11 gap-1 bg-gold px-4 text-sm text-ink hover:bg-gold-light min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
+            className="btn hidden min-h-11 gap-1 bg-ink px-4 text-sm text-white hover:bg-pen-dark min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
           >
             Apply<span className="hidden sm:inline">for coaching</span>
           </a>
@@ -48,7 +48,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="wrap flex flex-col border-y border-chalk/15 py-2 lg:hidden">
+        <ul id="mobile-menu" className="wrap flex flex-col border-y border-ink/15 py-2 lg:hidden">
           {[...links, { href: "#contact", label: "Apply for coaching" }].map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setOpen(false)} className="flex h-12 items-center text-lg">

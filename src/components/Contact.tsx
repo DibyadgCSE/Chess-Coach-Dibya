@@ -43,41 +43,41 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
   const label = "mb-2 block text-[0.9375rem] font-medium leading-5";
 
   return (
-    <section id="contact" className="on-forest bg-forest py-16 text-chalk md:py-28">
+    <section id="contact" className="band bg-copy">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <h2 className="heading">Apply for coaching</h2>
-          <p className="mt-4 max-w-[30rem] text-lg leading-7 text-chalk-soft">
+          <p className="mt-4 max-w-[30rem] text-lg leading-7 text-soft">
             Tell me about the player and what they want to achieve. I'll reply personally about whether
             my coaching is a good fit.
           </p>
-          <p className="mt-4 max-w-[30rem] text-lg leading-7 text-chalk-soft">
+          <p className="mt-4 max-w-[30rem] text-lg leading-7 text-soft">
             I coach students month after month, not in one-off lessons. I teach online from Bangladesh,
             so include your time zone and we'll look for hours that fit your week.
           </p>
-          <p className="mt-8 text-[0.9375rem] leading-6 text-chalk-soft">
+          <p className="mt-8 text-[0.9375rem] leading-6 text-soft">
             Prefer to write your own email?
-            <a href={`mailto:${site.email}`} className="block break-all text-chalk underline underline-offset-4">
+            <a href={`mailto:${site.email}`} className="block break-all text-ink underline underline-offset-4">
               {site.email}
             </a>
           </p>
         </div>
 
-        <form className="rounded-2xl bg-paper p-6 text-ink sm:p-8" onSubmit={(e) => e.preventDefault()}>
+        <form className="rounded-xl bg-paper p-6 text-ink sm:p-8" onSubmit={(e) => e.preventDefault()}>
           <fieldset>
             <legend className={label}>Who is it for?</legend>
             <div className="grid grid-cols-2 gap-3">
               {["My child", "Me"].map((p) => (
                 <label
                   key={p}
-                  className="field flex cursor-pointer items-center gap-3 has-checked:border-board has-checked:bg-square/60"
+                  className="field flex cursor-pointer items-center gap-3 has-checked:border-pen has-checked:bg-tint"
                 >
                   <input
                     type="radio"
                     name="player"
                     checked={player === p}
                     onChange={() => setPlayer(p)}
-                    className="h-4 w-4 accent-board"
+                    className="h-4 w-4 accent-pen"
                   />
                   {p}
                 </label>
@@ -137,14 +137,14 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <a href={emailLink(message)} className="btn bg-board text-white hover:bg-board-dark">
+            <a href={emailLink(message)} className="btn bg-pen text-white hover:bg-pen-dark">
               Continue in email
             </a>
             <a
               href={whatsappLink(message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn border border-ink/25 hover:bg-square"
+              className="btn border border-ink/25 hover:bg-tint"
             >
               Continue in WhatsApp
             </a>

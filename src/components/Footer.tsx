@@ -10,7 +10,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="on-forest border-t border-chalk/15 bg-forest text-chalk">
+    <footer className="border-t border-ink/15 bg-copy">
       <div className="wrap flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <Wordmark />
         <ul className="flex flex-wrap gap-x-8 text-[0.9375rem]">
@@ -27,7 +27,7 @@ export default function Footer() {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-chalk-soft">
+        <p className="text-sm text-soft">
           © {new Date().getFullYear()} {site.brand}
         </p>
       </div>

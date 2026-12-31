@@ -1,39 +1,33 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource/nanum-pen-script/latin-400.css";
 
 /*
-  Chess Coach Dibya design system
-  World: the US tournament hall, its green and white vinyl boards and wall charts.
-  Type: Bricolage Grotesque (headlines) + Instrument Sans (everything else).
+  Chess Coach Dibya, scoresheet version
+  World: the tournament scoresheet, its yellow carbon copy and a blue pen.
+  Type: Schibsted Grotesk everywhere. Nanum Pen Script only for moves written on the scoresheet.
 */
 @theme {
   /* Surfaces */
-  --color-paper: #f8faf6;
-  --color-card: #ffffff;
-  --color-square: #dce8d7;
-  --color-forest: #143528;
-  --color-forest-raised: #1d4435;
+  --color-paper: #ffffff;
+  --color-copy: #f8e59a;
+  --color-tint: #eff3f9;
 
-  /* Text on light */
-  --color-ink: #14211a;
-  --color-ink-soft: #47554c;
-  --color-muted: #5f6b63;
+  /* Text */
+  --color-ink: #181c27;
+  --color-soft: #434a5b;
+  --color-muted: #5b6375;
 
-  /* Text on forest */
-  --color-chalk: #f3f6ef;
-  --color-chalk-soft: #b9c8bd;
+  /* Accent: blue pen */
+  --color-pen: #1c4596;
+  --color-pen-dark: #143473;
 
-  /* Accent: board green */
-  --color-board: #1f7a4a;
-  --color-board-dark: #18633c;
+  /* Board */
+  --color-light-square: #fbfcfe;
+  --color-dark-square: #8eaad3;
 
-  /* Gold: the main action on forest, and the coaching timeline. Never for text on light. */
-  --color-gold: #d8b263;
-  --color-gold-light: #e6c788;
-
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-pen: "Nanum Pen Script", cursive;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 150ms;
@@ -46,33 +40,27 @@
     scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
   }
-
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
-
   h1,
   h2,
   h3 {
     text-wrap: balance;
   }
-
+  button:not(:disabled) {
+    cursor: pointer;
+  }
   :focus-visible {
-    outline: 2px solid var(--color-board);
+    outline: 2px solid var(--color-pen);
     outline-offset: 2px;
   }
-
-  .on-forest :focus-visible {
-    outline-color: var(--color-gold-light);
-  }
-
   ::selection {
-    background-color: var(--color-board);
+    background-color: var(--color-pen);
     color: #ffffff;
   }
-
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -95,12 +83,18 @@
   }
 }
 
+@utility band {
+  padding-block: 4rem;
+  @media (min-width: 768px) {
+    padding-block: 6rem;
+  }
+}
+
 @utility heading {
-  font-family: var(--font-display);
   font-weight: 500;
   font-size: 2rem;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   @media (min-width: 768px) {
     font-size: 2.75rem;
     letter-spacing: -0.02em;
@@ -111,7 +105,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   min-height: 3rem;
   padding-inline: 1.25rem;
   border-radius: 0.5rem;
@@ -128,8 +121,8 @@
   min-height: 3rem;
   padding: 0.75rem;
   border-radius: 0.5rem;
-  border: 1px solid rgb(20 33 26 / 0.45);
-  background-color: var(--color-card);
+  border: 1px solid rgb(24 28 39 / 0.5);
+  background-color: #ffffff;
   color: var(--color-ink);
   font-size: 1rem;
   line-height: 1.5rem;

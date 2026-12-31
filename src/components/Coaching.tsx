@@ -1,39 +1,41 @@
-import { coachingTracks } from "../data/content";
+import { coachingTracks, type CoachingTrack } from "../data/content";
+
+function Program({ t, lead = false, onChoose }: { t: CoachingTrack; lead?: boolean; onChoose: (p: string) => void }) {
+  return (
+    <li className={`flex flex-col rounded-xl bg-paper p-6 ${lead ? "lg:row-span-2 lg:p-10" : "lg:p-8"}`}>
+      <p className="text-[0.9375rem] leading-6 text-muted">{t.forWhom}</p>
+      <h3 className={`mt-1 font-medium ${lead ? "text-2xl leading-8 lg:text-4xl lg:leading-[2.75rem]" : "text-2xl leading-8"}`}>{t.title}</h3>
+      <p className={`mt-3 text-soft ${lead ? "leading-6 lg:text-xl lg:leading-8" : "leading-6"}`}>{t.description}</p>
+      <ul className={`mt-4 leading-6 ${lead ? "lg:mt-8 lg:divide-y lg:divide-ink/10 lg:border-y lg:border-ink/10 lg:text-lg lg:*:py-5" : "text-[0.9375rem]"}`}>
+        {t.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      <div className="mt-6 lg:mt-auto lg:pt-6">
+        <a
+          href="#contact"
+          onClick={() => onChoose(t.title)}
+          aria-label={`Apply for ${t.title}`}
+          className={`btn ${lead ? "bg-pen text-white hover:bg-pen-dark" : "border border-ink/30 hover:bg-tint"}`}
+        >
+          Apply for this
+        </a>
+      </div>
+    </li>
+  );
+}
 
 export default function Coaching({ onChoose }: { onChoose: (program: string) => void }) {
   return (
-    <section id="programs" className="bg-square/50 py-16 md:py-28">
+    <section id="programs" className="band bg-tint">
       <div className="wrap">
-        <h2 className="heading">Three ways to work together</h2>
-        <p className="mt-4 max-w-[38rem] text-lg leading-7 text-ink-soft">
-          Every program is one-to-one and online. Pick the closest fit and I'll shape it around your
-          real games.
+        <h2 className="heading">Three programs, all one-to-one and online</h2>
+        <p className="mt-4 max-w-[38rem] text-lg leading-7 text-soft">
+          Pick the closest fit and I'll shape it around your real games.
         </p>
-
-        <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
-          {coachingTracks.map((track) => (
-            <li key={track.title} className="grid gap-4 py-8 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12 lg:py-10">
-              <div>
-                <h3 className="font-display text-2xl font-medium leading-8">{track.title}</h3>
-                <p className="mt-1 text-[0.9375rem] leading-6 text-muted">{track.forWhom}</p>
-              </div>
-              <div>
-                <p className="max-w-[36rem] text-lg leading-7">{track.description}</p>
-                <ul className="mt-4 space-y-1 text-[0.9375rem] leading-6 text-ink-soft">
-                  {track.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-              <a
-                href="#contact"
-                onClick={() => onChoose(track.title)}
-                aria-label={`Apply for ${track.title}`}
-                className="btn self-start justify-self-start border border-ink/25 hover:bg-square"
-              >
-                Apply for this
-              </a>
-            </li>
+        <ul className="mt-10 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+          {coachingTracks.map((t, i) => (
+            <Program key={t.title} t={t} lead={i === 0} onChoose={onChoose} />
           ))}
         </ul>
       </div>

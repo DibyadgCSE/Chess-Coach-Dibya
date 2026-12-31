@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { testimonials, type Testimonial } from "../data/testimonials";
 
-function Review({ t }: { t: Testimonial }) {
+function Review({ t, lead = false }: { t: Testimonial; lead?: boolean }) {
   const [full, setFull] = useState(false);
-  const text = full || !t.excerpt ? t.quote : t.excerpt;
-
   return (
     <figure>
-      <blockquote className="whitespace-pre-line text-lg leading-7">“{text}”</blockquote>
+      <blockquote className={`whitespace-pre-line ${lead ? "text-2xl leading-9 md:text-[2rem] md:leading-[2.75rem]" : "leading-7"}`}>
+        “{full || !t.excerpt ? t.quote : t.excerpt}”
+      </blockquote>
       {t.excerpt && (
         <button
           type="button"
           onClick={() => setFull((v) => !v)}
           aria-expanded={full}
-          className="mt-2 min-h-11 font-medium text-board underline-offset-4 hover:underline"
+          className="min-h-11 font-medium text-pen underline-offset-4 hover:underline"
         >
           {full ? "Show less" : "Read the full review"}
         </button>
       )}
-      <figcaption className="mt-3 text-[0.9375rem] leading-6">
+      <figcaption className="mt-4 text-[0.9375rem] leading-6">
         <span className="font-medium">{t.name}</span>
         <span className="block text-muted">{t.role}</span>
       </figcaption>
@@ -26,28 +26,20 @@ function Review({ t }: { t: Testimonial }) {
   );
 }
 
-const groups = [
-  { from: "parent", title: "Parents" },
-  { from: "student", title: "Adult students" },
-] as const;
-
 export default function Testimonials() {
+  // Parents first. The shortest parent review leads.
+  const ordered = [...testimonials].sort((a, b) => a.from.localeCompare(b.from) || a.quote.length - b.quote.length);
+  const [lead, ...rest] = ordered;
   return (
-    <section id="reviews" className="py-16 md:py-28">
+    <section id="reviews" className="band">
       <div className="wrap">
         <h2 className="heading">What parents and adult students say</h2>
-        <div className="mt-12 grid gap-16 lg:grid-cols-2 lg:gap-20">
-          {groups.map((g) => (
-            <div key={g.from}>
-              <h3 className="border-b border-ink/15 pb-3 font-display text-xl font-medium leading-7">{g.title}</h3>
-              <div className="mt-8 space-y-12">
-                {testimonials
-                  .filter((t) => t.from === g.from)
-                  .map((t) => (
-                    <Review key={t.name} t={t} />
-                  ))}
-              </div>
-            </div>
+        <div className="mt-10 max-w-[58rem]">
+          <Review t={lead} lead />
+        </div>
+        <div className="mt-14 grid gap-12 border-t border-ink/10 pt-10 lg:grid-cols-3 lg:gap-10">
+          {rest.map((t) => (
+            <Review key={t.name} t={t} />
           ))}
         </div>
       </div>
