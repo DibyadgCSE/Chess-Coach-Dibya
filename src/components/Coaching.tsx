@@ -12,7 +12,7 @@ export default function Coaching({ onChoose }: { onChoose: (program: string) => 
 
         <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
           {coachingTracks.map((track) => (
-            <li key={track.title} id={track.title.toLowerCase().replace(/ /g, "-")} className="grid gap-4 py-8 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12 lg:py-10">
+            <li key={track.title} className="grid gap-4 py-8 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12 lg:py-10">
               <div>
                 <h3 className="font-display text-2xl font-medium leading-8">{track.title}</h3>
                 <p className="mt-1 text-[0.9375rem] leading-6 text-muted">{track.forWhom}</p>
