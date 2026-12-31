@@ -31,7 +31,7 @@ export const students: Student[] = [
   {
     name: "Ayush A.",
     ratingBefore: 1115,
-    ratingAfter: 1322,
+    ratingAfter: 1369,
     ratingSystem: "USCF",
     timeframe: "7 Months",
     highlight: "National K-6 U800 champion",
