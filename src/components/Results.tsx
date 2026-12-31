@@ -96,10 +96,7 @@ function PhoneResults({ ordered }: { ordered: Student[] }) {
           <h3 className="font-display text-[1.375rem] font-medium leading-7">{lead.name}</h3>
           <p className="max-w-48 text-sm leading-5 text-muted">{lead.highlight}</p>
         </div>
-        <p className="shrink-0 text-right">
-          <span className="block font-display text-3xl font-medium leading-9 tabular-nums text-board">{gain(lead)}</span>
-          <span className="text-sm leading-5 text-muted">{context(lead)}</span>
-        </p>
+        <p className="shrink-0 text-right text-sm leading-5 text-muted">{context(lead)}</p>
       </div>
       <p className="sr-only">
         {systemName[lead.ratingSystem]} rating from {lead.ratingBefore} to {lead.ratingAfter}
@@ -134,9 +131,7 @@ function PhoneResults({ ordered }: { ordered: Student[] }) {
                   </span>{" "}
                   <span className="font-semibold">{s.ratingAfter}</span>
                 </span>
-                <span className="text-[0.8125rem] leading-5 text-muted">
-                  {gain(s)}, {context(s)}
-                </span>
+                <span className="text-sm leading-5 text-muted">{context(s)}</span>
               </p>
             </li>
           ))}
