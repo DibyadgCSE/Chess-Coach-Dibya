@@ -34,7 +34,6 @@ export const students: Student[] = [
     ratingAfter: 1369,
     ratingSystem: "USCF",
     timeframe: "1 Year",
-    highlight: "National K-6 U800 champion",
   },
   {
     name: "Anindya R. D.",
