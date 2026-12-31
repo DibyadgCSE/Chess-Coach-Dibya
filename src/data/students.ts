@@ -75,14 +75,18 @@ export interface Tournament {
   student: string;
   event: string;
   result: string;
-  year: number;
+  /** Leave out if the year is not known. */
+  year?: number;
 }
 
 /** Shown on the site in this order: strongest first. Add new results to the group they belong to. */
 export const tournamentGroups: { title: string; results: Tournament[] }[] = [
   {
     title: "National results",
-    results: [{ student: "Anindya R. D.", event: "National U-12", result: "3rd", year: 2025 }],
+    results: [
+      { student: "Ayush A.", event: "National K-6 U800", result: "1st" },
+      { student: "Anindya R. D.", event: "National U-12", result: "3rd", year: 2025 },
+    ],
   },
   {
     title: "Tournament wins",

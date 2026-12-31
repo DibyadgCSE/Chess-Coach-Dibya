@@ -190,7 +190,8 @@ export default function Results() {
                       <div>
                         <p className="leading-6">{t.event}</p>
                         <p className="text-sm leading-5 text-muted">
-                          {t.student}, {t.year}
+                          {t.student}
+                          {t.year && `, ${t.year}`}
                         </p>
                       </div>
                     </li>
