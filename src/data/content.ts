@@ -11,7 +11,7 @@ export interface Credential {
 // FIDE updates its list monthly, so check these from time to time.
 export const credentials: Credential[] = [
   { label: "FIDE classical, my peak", detail: "2081" },
-  { label: "Chess.com rapid, my peak", detail: "2506" },
+  { label: "students mentored", detail: "100+" },
   { label: "in Bangladesh, FIDE Dec 2026", detail: "No. 33" },
   { label: "playing chess", detail: "10+ years" },
 ];
