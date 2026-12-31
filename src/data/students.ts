@@ -99,6 +99,9 @@ export const tournamentGroups: { title: string; results: Tournament[] }[] = [
   },
   {
     title: "More podiums",
-    results: [{ student: "Sebastian K.", event: "K-800 Championship", result: "2nd", year: 2025 }],
+    results: [
+      { student: "Ayush A.", event: "NACC Scholastic Tournament", result: "2nd", year: 2026 },
+      { student: "Sebastian K.", event: "K-800 Championship", result: "2nd", year: 2025 },
+    ],
   },
 ];

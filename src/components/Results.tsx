@@ -201,8 +201,9 @@ export default function Results() {
             ))}
           </div>
           {/* Each photo keeps its own shape, so neither is cropped. Side by side the columns match those
-              shapes to give one height. On wide screens they stack, sized to end level with the list. */}
-          <div className="grid grid-cols-[0.865fr_0.75fr] gap-3 self-start xl:w-[16.9375rem] xl:grid-cols-1">
+              shapes to give one height. On wide screens they stack, sized to end level with the list.
+              A longer list needs a wider column here: about 1.75rem more per added result. */}
+          <div className="grid grid-cols-[0.865fr_0.75fr] gap-3 self-start xl:w-[18.6875rem] xl:grid-cols-1">
             {photos.map((p) => (
               <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className={`w-full rounded-lg object-cover object-top ${p.shape}`} />
             ))}
