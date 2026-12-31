@@ -11,6 +11,8 @@ const files = Array.from({ length: FILES }, (_, i) => MIN + i * FILE);
 const pos = (rating: number) => ((rating - MIN) / (FILE * FILES)) * 100;
 
 const systemName = { USCF: "US Chess", FIDE: "FIDE", "Chess.com": "Chess.com", Lichess: "Lichess" };
+// US Chess first, then FIDE, then online ratings. Biggest gain first within each.
+const systemOrder: Student["ratingSystem"][] = ["USCF", "FIDE", "Chess.com", "Lichess"];
 const GRID = "lg:grid lg:grid-cols-[14rem_1fr_9rem] lg:gap-x-6";
 
 function RatingRow({ s, row }: { s: Student; row: number }) {
@@ -85,7 +87,11 @@ export default function Results() {
 
         <ol className="mt-12 space-y-6 lg:space-y-0">
           {[...students]
-            .sort((a, b) => b.ratingAfter - b.ratingBefore - (a.ratingAfter - a.ratingBefore))
+            .sort(
+              (a, b) =>
+                systemOrder.indexOf(a.ratingSystem) - systemOrder.indexOf(b.ratingSystem) ||
+                b.ratingAfter - b.ratingBefore - (a.ratingAfter - a.ratingBefore),
+            )
             .map((s, i) => (
               <RatingRow key={s.name} s={s} row={i} />
             ))}
