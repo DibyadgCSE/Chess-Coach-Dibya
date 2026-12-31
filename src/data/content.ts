@@ -10,10 +10,11 @@ export interface Credential {
 // FIDE numbers are from ratings.fide.com, December 2026. The rank is among active players.
 // FIDE updates its list monthly, so check these from time to time.
 export const credentials: Credential[] = [
-  { label: "FIDE classical, my peak", detail: "2081" },
-  { label: "students mentored", detail: "100+" },
-  { label: "in Bangladesh, FIDE Dec 2026", detail: "No. 33" },
-  { label: "playing chess", detail: "10+ years" },
+  { label: "Years of coaching experience", detail: "5+" },
+  { label: "Students mentored", detail: "130+" },
+  { label: "Student tournament podiums", detail: "75+" },
+  { label: "FIDE classical rating", detail: "2081" },
+  { label: "National ranking", detail: "#33" },
 ];
 
 /** The "How it works" timeline. */

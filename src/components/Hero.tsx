@@ -36,7 +36,7 @@ export default function Hero() {
       </div>
 
       <div className="border-t border-chalk/15">
-        <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">
+        <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-5">
           {credentials.map((s) => (
             <div key={s.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-sm text-chalk-soft">{s.label}</dt>
