@@ -84,7 +84,7 @@ export const tournamentGroups: { title: string; results: Tournament[] }[] = [
   {
     title: "National results",
     results: [
-      { student: "Ayush A.", event: "National K-6 U800", result: "1st" },
+      { student: "Ayush A.", event: "SuperNationals VIII, K-6 Under 800", result: "1st", year: 2025 },
       { student: "Anindya R. D.", event: "National U-12", result: "3rd", year: 2025 },
     ],
   },
