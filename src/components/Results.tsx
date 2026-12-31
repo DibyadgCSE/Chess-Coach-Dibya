@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { students, tournaments, type Student } from "../data/students";
+import { students, tournamentGroups, type Student } from "../data/students";
 
 /*
   The rating chart is a chessboard. Each file is 200 points wide, the width of a
@@ -180,19 +180,24 @@ export default function Results() {
         <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h3 className="font-display text-2xl font-medium leading-8">Recent tournament results</h3>
-            <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
-              {tournaments.map((t) => (
-                <li key={`${t.student}-${t.event}`} className="flex items-baseline justify-between gap-4 py-3">
-                  <div>
-                    <p className="leading-6">{t.event}</p>
-                    <p className="text-sm leading-5 text-muted">
-                      {t.student}, {t.year}
-                    </p>
-                  </div>
-                  <p className="shrink-0 text-sm font-medium">{t.result}</p>
-                </li>
-              ))}
-            </ul>
+            {tournamentGroups.map((g) => (
+              <div key={g.title} className="mt-6">
+                <h4 className="text-[0.9375rem] font-medium leading-6 text-board">{g.title}</h4>
+                <ul className="mt-1.5 divide-y divide-ink/10 border-y border-ink/10">
+                  {g.results.map((t) => (
+                    <li key={`${t.student}-${t.event}`} className="grid grid-cols-[3rem_1fr] items-baseline py-3">
+                      <p className="font-display text-xl font-medium leading-6">{t.result}</p>
+                      <div>
+                        <p className="leading-6">{t.event}</p>
+                        <p className="text-sm leading-5 text-muted">
+                          {t.student}, {t.year}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <div className="grid grid-cols-2 gap-3 self-start">
             {photos.map((p) => (

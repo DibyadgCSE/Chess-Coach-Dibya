@@ -34,6 +34,7 @@ export const students: Student[] = [
     ratingAfter: 1369,
     ratingSystem: "USCF",
     timeframe: "1 Year",
+    highlight: "Regional U-1300 Open winner",
   },
   {
     name: "Anindya R. D.",
@@ -77,15 +78,23 @@ export interface Tournament {
   year: number;
 }
 
-
-export const tournaments: Tournament[] = [
-
-  { student: "Ayush A.", event: "Regional U-1300 Open", result: "1st place", year: 2026 },
-  { student: "Anindya R. D.", event: "National U-12", result: "3rd place", year: 2025 },
-  { student: "Chauncey R.", event: "Texas Tuesday Night Swiss", result: "1st place", year: 2026 },
-  { student: "Sebastian K.", event: "K-800 Championship", result: "2nd place", year: 2025 },
-  { student: "Chauncey R.", event: "US Chess MSA Round Robin", result: "1st place", year: 2025 },
-  { student: "Jacob H.", event: "City Club Championship", result: "1st place", year: 2026 },
-
-
+/** Shown on the site in this order: strongest first. Add new results to the group they belong to. */
+export const tournamentGroups: { title: string; results: Tournament[] }[] = [
+  {
+    title: "National results",
+    results: [{ student: "Anindya R. D.", event: "National U-12", result: "3rd", year: 2025 }],
+  },
+  {
+    title: "Tournament wins",
+    results: [
+      { student: "Chauncey R.", event: "Texas Tuesday Night Swiss", result: "1st", year: 2026 },
+      { student: "Ayush A.", event: "Regional U-1300 Open", result: "1st", year: 2026 },
+      { student: "Chauncey R.", event: "US Chess MSA Round Robin", result: "1st", year: 2025 },
+      { student: "Jacob H.", event: "City Club Championship", result: "1st", year: 2026 },
+    ],
+  },
+  {
+    title: "More podiums",
+    results: [{ student: "Sebastian K.", event: "K-800 Championship", result: "2nd", year: 2025 }],
+  },
 ];
