@@ -19,7 +19,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "Dibya is an absolutely incredible chess coach! I came to him with an ELO of 550, and in just three months, he guided me all the way to 1000. What truly sets Dibya apart is his commitment to his students beyond our scheduled sessions. If you're looking for a patient, funny, dedicated, adjustable coach who will genuinely invest in your success, Dibya is the perfect choice.",
     name: "Agata S.",
-    role: "Student, 35 · Chess.com 1050",
+    role: "Adult student, Chess.com 1050",
     from: "student",
   },
 
@@ -28,7 +28,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "Coach Dibya is such an asset to learning and improving chess. My son began rated 1326 elo and has achieved a high of 1912. Lessons and homework are catered to his level and learning style, which is why he's shown so much growth. We look forward to continued success with Coach Dibya. Thank you!",
     name: "Mrs. R.",
-    role: "Parent of Chauncey R., 14 · USCF 1912",
+    role: "Parent of Chauncey R., US Chess 1912",
     from: "parent",
   },
 
@@ -38,7 +38,7 @@ export const testimonials: Testimonial[] = [
     excerpt:
       "I have gone through many coaches and he is the first coach to have a clear structured plan for me that makes me better at all aspects of the game. Since working with Dibya, I have broke past 2000 elo, which has been my goal for the past year.",
     name: "Jacob H.",
-    role: "Student, 28 · USCF 1632",
+    role: "Adult student, Chess.com 2032 and US Chess 1632",
     from: "student",
   },
 
@@ -48,7 +48,7 @@ export const testimonials: Testimonial[] = [
     excerpt:
       "Before important games, he takes the time to do last-minute preparation with Ayush, helping him feel confident and focused. After every tournament, he carefully analyzes each game, identifies mistakes, and works through them step by step so Ayush can learn from them and avoid repeating the same errors.",
     name: "Ayush's parent",
-    role: "Parent of Ayush A., 14",
+    role: "Parent of Ayush A.",
     from: "parent",
   },
 ];

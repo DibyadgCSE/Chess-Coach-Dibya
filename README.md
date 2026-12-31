@@ -2,7 +2,7 @@
 
 A premium, minimal, single-page personal brand and landing site for a chess coach — built with **Vite + React + TypeScript + Tailwind CSS v4** with no animation library. Fully static, no backend: the contact form writes a message and opens it in the visitor's email app or WhatsApp.
 
-Live sections: Hero → Results → Reviews → Programs → About → Contact → Footer.
+Live sections: Hero → Results → How it works → Reviews → Programs → About → Contact → Footer.
 
 ## Tech stack
 
@@ -38,10 +38,11 @@ src/
 │   ├── Coaching.tsx
 │   ├── Contact.tsx           # Form that opens email or WhatsApp
 │   ├── Footer.tsx
-│   └── Logo.tsx
+│   ├── HowItWorks.tsx        # The tournament-cycle timeline
+│   └── Wordmark.tsx          # The name as plain text (no logo)
 └── data/
-    ├── site.ts                # Contact info, socials, headline stats
-    ├── content.ts             # About bio, credentials, coaching tracks
+    ├── site.ts                # Contact info, socials
+    ├── content.ts             # About bio, credentials, timeline, programs
     ├── students.ts            # Rating gains + tournament results
     └── testimonials.ts        # Student & parent testimonials
 ```
@@ -50,10 +51,10 @@ src/
 
 | What | File |
 |---|---|
-| Your WhatsApp number, email, socials, hero stats | `src/data/site.ts` |
+| Your WhatsApp number, email, socials | `src/data/site.ts` |
 | Student rating gains + tournament results | `src/data/students.ts` |
 | Testimonials (students & parents) | `src/data/testimonials.ts` |
-| About bio, credentials, coaching tracks | `src/data/content.ts` |
+| About bio, credentials, timeline, programs | `src/data/content.ts` |
 
 > **Important:** set your real WhatsApp number in `src/data/site.ts` (`whatsappNumber`, full international format, digits only — e.g. `919876543210`).
 
@@ -73,7 +74,7 @@ Use `loading="lazy"` on all below-the-fold images to keep the page fast.
 
 Colors and fonts are defined once in `src/index.css` under `@theme`:
 - **Surfaces:** cool off-white, pale board-square green, deep forest
-- **Accent:** board green, used for the main action and the leading result
+- **Accents:** gold for the main action on dark green, board green on light backgrounds
 - **Fonts:** Bricolage Grotesque (headlines) + Instrument Sans (body), bundled through Fontsource
 
 The rating chart covers 400 to 2200. If a student goes outside that range, change `MIN` or `FILES` in `Results.tsx`.

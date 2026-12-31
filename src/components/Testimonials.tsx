@@ -33,7 +33,7 @@ const groups = [
 
 export default function Testimonials() {
   return (
-    <section id="reviews" className="bg-square/50 py-20 md:py-28">
+    <section id="reviews" className="py-16 md:py-28">
       <div className="wrap">
         <h2 className="heading">What parents and adult students say</h2>
         <div className="mt-12 grid gap-16 lg:grid-cols-2 lg:gap-20">

@@ -2,17 +2,17 @@ import { coachingTracks } from "../data/content";
 
 export default function Coaching({ onChoose }: { onChoose: (program: string) => void }) {
   return (
-    <section id="programs" className="py-20 md:py-28">
+    <section id="programs" className="bg-square/50 py-16 md:py-28">
       <div className="wrap">
         <h2 className="heading">Three ways to work together</h2>
         <p className="mt-4 max-w-[38rem] text-lg leading-7 text-ink-soft">
-          All lessons are one-to-one, online or in person. Pick the closest fit and we'll shape it
-          around your real games.
+          Every program is one-to-one and online. Pick the closest fit and I'll shape it around your
+          real games.
         </p>
 
         <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
           {coachingTracks.map((track) => (
-            <li key={track.title} className="grid gap-6 py-10 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12">
+            <li key={track.title} className="grid gap-4 py-8 lg:grid-cols-[1fr_1.7fr_auto] lg:gap-12 lg:py-10">
               <div>
                 <h3 className="font-display text-2xl font-medium leading-8">{track.title}</h3>
                 <p className="mt-1 text-[0.9375rem] leading-6 text-muted">{track.forWhom}</p>
@@ -28,10 +28,10 @@ export default function Coaching({ onChoose }: { onChoose: (program: string) => 
               <a
                 href="#contact"
                 onClick={() => onChoose(track.title)}
-                aria-label={`Ask about ${track.title}`}
+                aria-label={`Apply for ${track.title}`}
                 className="btn self-start justify-self-start border border-ink/25 hover:bg-square"
               >
-                Ask about this
+                Apply for this
               </a>
             </li>
           ))}

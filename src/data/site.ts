@@ -1,6 +1,6 @@
 /**
  * Global site configuration.
- * Edit these values to update contact details, headline stats, and links.
+ * Edit these values to update contact details and links.
  */
 export const site = {
   coachName: "Dibya",
@@ -19,14 +19,6 @@ export const site = {
     youtube: "https://youtube.com/@chessrhythmacademy",
     instagram: "https://instagram.com/chesscoachdibya",
   },
-
-  // Headline stats shown in the hero / success banner.
-  stats: [
-    { value: "10+", label: "years of experience" },
-    { value: "150+", label: "students mentored" },
-    { value: "4,800+", label: "rating points gained" },
-    { value: "60+", label: "tournament podiums" },
-  ],
 } as const;
 
 /** Builds a wa.me deep link with a pre-filled message. */

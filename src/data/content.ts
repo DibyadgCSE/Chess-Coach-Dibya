@@ -9,16 +9,40 @@ export interface Credential {
 
 export const credentials: Credential[] = [
   { label: "FIDE rating", detail: "2000+" },
-  { label: "Experience", detail: "10+ years" },
-  { label: "Country rank", detail: "52" },
-  { label: "Championships", detail: "7+" },
+  { label: "Chess.com rapid", detail: "2400+" },
+  { label: "Under-18 National Championship", detail: "Runner-up" },
+  { label: "coaching one-to-one", detail: "2+ years" },
+];
+
+/** The "How it works" timeline. */
+export const coachingSteps = [
+  {
+    when: "To begin",
+    title: "Study your games",
+    text: "I go through your recent games to find what is costing you points, and build the plan from there.",
+  },
+  {
+    when: "Through the month",
+    title: "Lessons and homework",
+    text: "Both are set to the player's level and the way they learn, then adjusted as they improve.",
+  },
+  {
+    when: "Before a tournament",
+    title: "Prepare to play",
+    text: "We go over openings and get ready for the games that matter, so you sit down focused.",
+  },
+  {
+    when: "After a tournament",
+    title: "Review every game",
+    text: "We work through the mistakes step by step. What we find sets the next month's lessons.",
+  },
 ];
 
 export const about = {
   heading: "A competitive player who coaches from experience",
   // Wrap phrases in **double asterisks** to render them bold (see About.tsx).
   paragraphs: [
-    "I'm Dibya, a 2000+ FIDE-rated chess player with years of competitive tournament experience. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **District Champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
+    "I'm Dibya, a 2000+ FIDE-rated chess player with years of competitive tournament experience. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **divisional and district champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
     "Behind those achievements were countless hours of preparation, difficult losses, rating plateaus, and lessons that no book could teach. Competing at a high level gave me a practical understanding of what it took to improve and perform under pressure.",
     "Today, I bring those experiences into my coaching. My goal is to help ambitious players avoid common mistakes, train with purpose, and develop the understanding and confidence needed to succeed in competitive chess.",
   ],
@@ -33,18 +57,18 @@ export interface CoachingTrack {
 
 export const coachingTracks: CoachingTrack[] = [
   {
-    title: "Beginner Foundations",
-    forWhom: "New & developing players",
-    description:
-      "Build a rock-solid base with tactics, basic endgames, and the thinking habits that prevent blunders.",
-    points: ["Core tactical patterns", "Opening principles, not memorization", "Healthy thinking routine"],
-  },
-  {
     title: "Tournament Prep",
     forWhom: "Competitive juniors & club players",
     description:
       "A targeted plan to win games that matter with an opening repertoire, calculation, and competition mindset.",
     points: ["Personal opening repertoire", "Calculation & endgame technique", "Pre-event game prep"],
+  },
+  {
+    title: "Beginner Foundations",
+    forWhom: "New & developing players",
+    description:
+      "Build a rock-solid base with tactics, basic endgames, and the thinking habits that prevent blunders.",
+    points: ["Core tactical patterns", "Opening principles, not memorization", "Healthy thinking routine"],
   },
   {
     title: "Adult Improver",

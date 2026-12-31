@@ -71,12 +71,11 @@ function RatingRow({ s, row }: { s: Student; row: number }) {
 const photos = [
   { src: "/prize-1.webp", alt: "Student wearing a medal beside a US Chess Federation banner" },
   { src: "/prize-2.webp", alt: "Student holding a trophy in front of a Georgia Chess banner" },
-  { src: "/prize-3.webp", alt: "Student holding a chess trophy at a prize ceremony" },
 ];
 
 export default function Results() {
   return (
-    <section id="results" className="py-20 md:py-28">
+    <section id="results" className="py-16 md:py-28">
       <div className="wrap">
         <h2 className="heading max-w-[24ch]">Where six students started and where they are now</h2>
         <p className="mt-4 max-w-[38rem] text-lg leading-7 text-ink-soft">
@@ -103,7 +102,7 @@ export default function Results() {
           their own start. Progress depends on practice and how often you play.
         </p>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h3 className="font-display text-2xl font-medium leading-8">Recent tournament results</h3>
             <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
@@ -120,16 +119,14 @@ export default function Results() {
               ))}
             </ul>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1.5fr_1fr] sm:grid-rows-2">
-            {photos.map((p, i) => (
+          <div className="grid grid-cols-2 gap-3 self-start">
+            {photos.map((p) => (
               <img
                 key={p.src}
                 src={p.src}
                 alt={p.alt}
                 loading="lazy"
-                className={`h-full w-full rounded-lg object-cover ${
-                  i === 0 ? "col-span-2 aspect-[4/3] sm:col-span-1 sm:row-span-2 sm:aspect-auto" : "aspect-[4/5] object-[50%_30%]"
-                }`}
+                className="aspect-[3/4] w-full rounded-lg object-cover object-[50%_30%]"
               />
             ))}
           </div>

@@ -38,22 +38,22 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
   ]
     .filter(Boolean)
     .join("\n");
-  const message = `Hi Dibya, I'd like to talk about chess coaching.\n\n${details}`;
+  const message = `Hi Dibya, I'd like to apply for chess coaching.\n\n${details}`;
 
   const label = "mb-2 block text-[0.9375rem] font-medium leading-5";
 
   return (
-    <section id="contact" className="on-forest bg-forest py-20 text-chalk md:py-28">
+    <section id="contact" className="on-forest bg-forest py-16 text-chalk md:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <h2 className="heading">Tell me about your chess</h2>
+          <h2 className="heading">Apply for coaching</h2>
           <p className="mt-4 max-w-[30rem] text-lg leading-7 text-chalk-soft">
-            Send me a message and we'll talk about your child's goals, or your own, and what kind of
-            coaching would help.
+            Tell me about the player and what they want to achieve. I'll reply personally about whether
+            my coaching is a good fit.
           </p>
           <p className="mt-4 max-w-[30rem] text-lg leading-7 text-chalk-soft">
-            I teach online from Bangladesh, so include your time zone and we'll look for hours that
-            fit your week.
+            I coach students month after month, not in one-off lessons. I teach online from Bangladesh,
+            so include your time zone and we'll look for hours that fit your week.
           </p>
           <p className="mt-8 text-[0.9375rem] leading-6 text-chalk-soft">
             Prefer to write your own email?
@@ -125,7 +125,7 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
 
           <div className="mt-5">
             <label htmlFor="goal" className={label}>
-              What would you like to improve?
+              What is the goal?
             </label>
             <textarea
               id="goal"

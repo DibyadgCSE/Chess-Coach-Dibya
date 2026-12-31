@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import Logo from "./Logo";
+import Wordmark from "./Wordmark";
 
 const links = [
   { href: "#results", label: "Results" },
+  { href: "#how-it-works", label: "How it works" },
   { href: "#reviews", label: "Reviews" },
   { href: "#programs", label: "Programs" },
   { href: "#about", label: "About" },
@@ -15,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="on-forest fixed inset-x-0 top-0 z-50 bg-forest text-chalk">
       <nav className="wrap flex h-16 items-center justify-between gap-2" aria-label="Main">
-        <Logo />
+        <Wordmark />
 
         <div className="flex items-center gap-2 lg:gap-8">
           <ul className="hidden items-center gap-8 text-[0.9375rem] lg:flex">
@@ -29,9 +30,9 @@ export default function Navbar() {
           </ul>
           <a
             href="#contact"
-            className="btn hidden min-h-9 gap-1 bg-chalk px-3 text-sm text-ink hover:bg-white min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
+            className="btn hidden min-h-11 gap-1 bg-gold px-4 text-sm text-ink hover:bg-gold-light min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
           >
-            Message<span className="hidden sm:inline">Dibya</span>
+            Apply<span className="hidden sm:inline">for coaching</span>
           </a>
           <button
             type="button"
@@ -48,7 +49,7 @@ export default function Navbar() {
 
       {open && (
         <ul id="mobile-menu" className="wrap flex flex-col border-y border-chalk/15 py-2 lg:hidden">
-          {[...links, { href: "#contact", label: "Contact" }].map((l) => (
+          {[...links, { href: "#contact", label: "Apply for coaching" }].map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setOpen(false)} className="flex h-12 items-center text-lg">
                 {l.label}
