@@ -13,7 +13,7 @@ const pos = (rating: number) => ((rating - MIN) / (FILE * FILES)) * 100;
 const systemName = { USCF: "US Chess", FIDE: "FIDE", "Chess.com": "Chess.com", Lichess: "Lichess" };
 // US Chess first, then FIDE, then online ratings. Biggest gain first within each.
 const systemOrder: Student["ratingSystem"][] = ["USCF", "FIDE", "Chess.com", "Lichess"];
-const GRID = "lg:grid lg:grid-cols-[14rem_1fr_9rem] lg:gap-x-6";
+const GRID = "md:grid md:grid-cols-[10rem_1fr_9rem] md:gap-x-4 lg:grid-cols-[14rem_1fr_9rem] lg:gap-x-6";
 
 function RatingRow({ s, row }: { s: Student; row: number }) {
   const start = pos(s.ratingBefore);
@@ -21,23 +21,30 @@ function RatingRow({ s, row }: { s: Student; row: number }) {
   const context = `${systemName[s.ratingSystem]}, ${s.timeframe.toLowerCase()}`;
   const lead = Boolean(s.featured);
 
+  // Phones: the text sits on the board above the arrow, so the rows join into one board.
+  // Tablets and up: name, board and gain sit side by side.
   return (
-    <li className={`${GRID} lg:items-center`}>
-      <div className="flex items-end justify-between gap-4 pb-2 lg:block lg:pb-0">
-        <div>
-          <h3 className="font-medium leading-5">{s.name}</h3>
-          <p className="mt-0.5 text-sm leading-5 text-muted">{s.highlight}</p>
+    <li className={`${GRID} relative min-h-19 md:min-h-0 md:items-center`}>
+      <div className="absolute inset-0 grid grid-cols-9 md:hidden" aria-hidden>
+        {files.map((f, i) => (
+          <span key={f} className={(i + row) % 2 ? "bg-square" : "bg-card"} />
+        ))}
+      </div>
+
+      <div className="relative px-2 pt-1.5 md:p-0">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="whitespace-nowrap font-medium leading-5">{s.name}</h3>
+          <p className="shrink-0 text-xs leading-5 text-ink-soft min-[360px]:text-[0.8125rem] md:hidden">
+            {context} <span className="ml-1 text-base font-medium tabular-nums text-ink">+{s.ratingAfter - s.ratingBefore}</span>
+          </p>
         </div>
-        <p className="shrink-0 text-right text-sm leading-5 lg:hidden">
-          <span className="block font-medium tabular-nums">+{s.ratingAfter - s.ratingBefore}</span>
-          <span className="text-muted">{context}</span>
-        </p>
+        <p className="text-[0.8125rem] leading-5 text-ink-soft md:mt-0.5 md:text-sm md:text-muted">{s.highlight}</p>
       </div>
 
       <div className="relative">
-        <div className="grid grid-cols-9" aria-hidden>
+        <div className="hidden grid-cols-9 md:grid" aria-hidden>
           {files.map((f, i) => (
-            <span key={f} className={`h-10 lg:h-[4.5rem] ${(i + row) % 2 ? "bg-square" : "bg-card"}`} />
+            <span key={f} className={`h-[4.5rem] ${(i + row) % 2 ? "bg-square" : "bg-card"}`} />
           ))}
         </div>
         <p className="sr-only">
@@ -45,7 +52,7 @@ function RatingRow({ s, row }: { s: Student; row: number }) {
         </p>
         <div
           aria-hidden
-          className={`absolute inset-y-0 flex items-center ${lead ? "text-board" : "text-ink-soft"}`}
+          className={`relative flex h-7 items-center md:absolute md:inset-y-0 md:h-auto ${lead ? "text-board" : "text-ink-soft"}`}
           style={{ left: `${start}%`, width: `${end - start}%` }}
         >
           <span className="absolute left-0 h-3 w-3 -translate-x-1/2 rounded-full bg-current" />
@@ -53,14 +60,14 @@ function RatingRow({ s, row }: { s: Student; row: number }) {
           <svg viewBox="0 0 12 16" className="absolute right-0 h-4 w-3">
             <path d="M0 0 12 8 0 16Z" fill="currentColor" />
           </svg>
-          <span className="absolute right-full mr-2 text-xs lg:mr-3 lg:text-sm tabular-nums text-ink-soft">{s.ratingBefore}</span>
-          <span className="absolute left-full ml-1 text-xs font-medium tabular-nums text-ink lg:ml-2 lg:text-base">
+          <span className="absolute right-full mr-2 text-xs tabular-nums text-ink-soft lg:mr-3 lg:text-sm">{s.ratingBefore}</span>
+          <span className="absolute left-full ml-1 text-xs font-medium tabular-nums text-ink md:text-sm lg:ml-2 lg:text-base">
             {s.ratingAfter}
           </span>
         </div>
       </div>
 
-      <p className="hidden text-right lg:block">
+      <p className="hidden text-right md:block">
         <span className={`block font-display text-2xl font-medium leading-7 tabular-nums ${lead ? "text-board" : ""}`}>
           +{s.ratingAfter - s.ratingBefore}
         </span>
@@ -85,7 +92,7 @@ export default function Results() {
           of those lines, from Class D to Class&nbsp;A.
         </p>
 
-        <ol className="mt-12 space-y-6 lg:space-y-0">
+        <ol className="mt-12">
           {[...students]
             .sort(
               (a, b) =>
@@ -97,13 +104,13 @@ export default function Results() {
             ))}
         </ol>
         <div className={`${GRID} mt-2 text-xs tabular-nums text-muted`} aria-hidden>
-          <div className="grid grid-cols-9 lg:col-start-2">
+          <div className="grid grid-cols-9 md:col-start-2">
             {files.map((f) => (
               <span key={f}>{f}</span>
             ))}
           </div>
         </div>
-        <p className="mt-6 max-w-[42rem] text-sm leading-5 text-muted lg:ml-62">
+        <p className="mt-6 max-w-[42rem] text-sm leading-5 text-muted md:ml-44 lg:ml-62">
           US Chess, FIDE and Chess.com ratings use different scales, so compare each player with
           their own start. Progress depends on practice and how often you play.
         </p>
