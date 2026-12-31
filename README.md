@@ -38,7 +38,8 @@ src/
 │   ├── Coaching.tsx
 │   ├── Contact.tsx           # Form that opens email or WhatsApp
 │   ├── Footer.tsx
-│   ├── HowItWorks.tsx        # The tournament-cycle timeline
+│   ├── HowItWorks.tsx        # The coaching path, with the pawn that becomes a queen
+│   ├── Pieces.tsx            # The pawn and queen drawings
 │   └── Wordmark.tsx          # The name as plain text (no logo)
 └── data/
     ├── site.ts                # Contact info, socials

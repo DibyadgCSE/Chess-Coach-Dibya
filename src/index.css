@@ -28,6 +28,9 @@
   --color-board: #1f7a4a;
   --color-board-dark: #18633c;
 
+  /* Fresh green for the lit coaching path, on forest only */
+  --color-mint: #6fdc9a;
+
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
