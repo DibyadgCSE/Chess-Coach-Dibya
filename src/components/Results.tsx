@@ -141,8 +141,8 @@ function PhoneResults({ ordered }: { ordered: Student[] }) {
 }
 
 const photos = [
-  { src: "/prize-1.webp", focus: "xl:origin-top xl:scale-[1.02] xl:object-[41%_50%]", alt: "Student wearing a medal beside a US Chess Federation banner" },
-  { src: "/prize-2.webp", focus: "xl:object-[39%_50%]", alt: "Student holding a trophy in front of a Georgia Chess banner" },
+  { src: "/prize-1.webp", shape: "aspect-[1080/1248]", alt: "Student wearing a medal beside a US Chess Federation banner" },
+  { src: "/prize-2.webp", shape: "aspect-[3/4]", alt: "Student holding a trophy in front of a Georgia Chess banner" },
 ];
 
 export default function Results() {
@@ -177,7 +177,7 @@ export default function Results() {
           their own start. Progress depends on practice and how often you play.
         </p>
 
-        <div className="mt-14 grid gap-10 md:mt-20 xl:grid-cols-[24rem_1fr] xl:gap-12">
+        <div className="mt-14 grid gap-10 md:mt-20 xl:grid-cols-[1fr_auto] xl:gap-20">
           <div>
             <h3 className="font-display text-2xl font-medium leading-8">Tournament results</h3>
             {tournamentGroups.map((g) => (
@@ -200,18 +200,11 @@ export default function Results() {
               </div>
             ))}
           </div>
-          {/* On desktop the photos take the height of the list, so both columns start and end together.
-              The first photo is wider to keep the whole US Chess name on the banner in view. */}
-          <div className="grid grid-cols-2 gap-3 self-start xl:grid-cols-[8fr_5fr] xl:self-stretch">
+          {/* Each photo keeps its own shape, so neither is cropped. Side by side the columns match those
+              shapes to give one height. On wide screens they stack, sized to end level with the list. */}
+          <div className="grid grid-cols-[0.865fr_0.75fr] gap-3 self-start xl:w-[16.9375rem] xl:grid-cols-1">
             {photos.map((p) => (
-              <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-lg xl:aspect-auto">
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  className={`absolute inset-0 h-full w-full object-cover object-[50%_30%] ${p.focus}`}
-                />
-              </div>
+              <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className={`w-full rounded-lg object-cover object-top ${p.shape}`} />
             ))}
           </div>
         </div>
