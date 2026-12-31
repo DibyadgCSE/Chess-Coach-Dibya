@@ -7,11 +7,13 @@ export interface Credential {
   detail: string;
 }
 
+// FIDE numbers are from ratings.fide.com, December 2026. The rank is among active players.
+// FIDE updates its list monthly, so check these from time to time.
 export const credentials: Credential[] = [
-  { label: "FIDE rating", detail: "2000+" },
-  { label: "Chess.com rapid", detail: "2400+" },
-  { label: "Under-18 National Championship", detail: "Runner-up" },
-  { label: "coaching one-to-one", detail: "2+ years" },
+  { label: "FIDE classical, my peak", detail: "2081" },
+  { label: "Chess.com rapid, my peak", detail: "2506" },
+  { label: "in Bangladesh, FIDE Dec 2026", detail: "No. 33" },
+  { label: "playing chess", detail: "10+ years" },
 ];
 
 /** The "How it works" timeline. */
@@ -42,9 +44,9 @@ export const about = {
   heading: "A competitive player who coaches from experience",
   // Wrap phrases in **double asterisks** to render them bold (see About.tsx).
   paragraphs: [
-    "I'm Dibya, a 2000+ FIDE-rated chess player with years of competitive tournament experience. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **divisional and district champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
+    "I'm Dibya, a FIDE-rated player with a peak classical rating of **2081** and more than 10 years of chess behind me. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **divisional and district champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
     "Behind those achievements were countless hours of preparation, difficult losses, rating plateaus, and lessons that no book could teach. Competing at a high level gave me a practical understanding of what it took to improve and perform under pressure.",
-    "Today, I bring those experiences into my coaching. My goal is to help ambitious players avoid common mistakes, train with purpose, and develop the understanding and confidence needed to succeed in competitive chess.",
+    "Today, I bring those experiences into my coaching, which I have done one-to-one for more than two years. My goal is to help ambitious players avoid common mistakes, train with purpose, and develop the understanding and confidence needed to succeed in competitive chess.",
   ],
 };
 
