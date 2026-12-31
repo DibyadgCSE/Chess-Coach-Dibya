@@ -141,8 +141,8 @@ function PhoneResults({ ordered }: { ordered: Student[] }) {
 }
 
 const photos = [
-  { src: "/prize-1.webp", alt: "Student wearing a medal beside a US Chess Federation banner" },
-  { src: "/prize-2.webp", alt: "Student holding a trophy in front of a Georgia Chess banner" },
+  { src: "/prize-1.webp", focus: "lg:origin-top lg:scale-[1.02] lg:object-[85%_50%]", alt: "Student wearing a medal beside a US Chess Federation banner" },
+  { src: "/prize-2.webp", focus: "lg:object-[38%_50%]", alt: "Student holding a trophy in front of a Georgia Chess banner" },
 ];
 
 export default function Results() {
@@ -200,15 +200,17 @@ export default function Results() {
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-3 self-start">
+          {/* On desktop the photos take the height of the list, so both columns start and end together. */}
+          <div className="grid grid-cols-2 gap-3 self-start lg:self-stretch">
             {photos.map((p) => (
-              <img
-                key={p.src}
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-lg object-cover object-[50%_30%]"
-              />
+              <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-lg lg:aspect-auto">
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full object-cover object-[50%_30%] ${p.focus}`}
+                />
+              </div>
             ))}
           </div>
         </div>
