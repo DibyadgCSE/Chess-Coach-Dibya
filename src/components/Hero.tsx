@@ -24,7 +24,8 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-auto">
+        {/* On desktop the 33rem limit ends the photo in line with the page content below. */}
+        <div className="relative mx-6 mb-8 aspect-square overflow-hidden rounded-2xl sm:aspect-[4/3] md:mx-10 md:mb-12 lg:my-10 lg:aspect-auto lg:max-w-[33rem]">
           <img
             src="/dibya-at-the-board.webp"
             alt="Dibya studying the position during a tournament game"
