@@ -141,8 +141,8 @@ function PhoneResults({ ordered }: { ordered: Student[] }) {
 }
 
 const photos = [
-  { src: "/prize-1.webp", focus: "lg:origin-top lg:scale-[1.02] lg:object-[85%_50%]", alt: "Student wearing a medal beside a US Chess Federation banner" },
-  { src: "/prize-2.webp", focus: "lg:object-[38%_50%]", alt: "Student holding a trophy in front of a Georgia Chess banner" },
+  { src: "/prize-1.webp", focus: "xl:origin-top xl:scale-[1.02] xl:object-[41%_50%]", alt: "Student wearing a medal beside a US Chess Federation banner" },
+  { src: "/prize-2.webp", focus: "xl:object-[39%_50%]", alt: "Student holding a trophy in front of a Georgia Chess banner" },
 ];
 
 export default function Results() {
@@ -177,7 +177,7 @@ export default function Results() {
           their own start. Progress depends on practice and how often you play.
         </p>
 
-        <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="mt-14 grid gap-10 md:mt-20 xl:grid-cols-[24rem_1fr] xl:gap-12">
           <div>
             <h3 className="font-display text-2xl font-medium leading-8">Tournament results</h3>
             {tournamentGroups.map((g) => (
@@ -200,10 +200,11 @@ export default function Results() {
               </div>
             ))}
           </div>
-          {/* On desktop the photos take the height of the list, so both columns start and end together. */}
-          <div className="grid grid-cols-2 gap-3 self-start lg:self-stretch">
+          {/* On desktop the photos take the height of the list, so both columns start and end together.
+              The first photo is wider to keep the whole US Chess name on the banner in view. */}
+          <div className="grid grid-cols-2 gap-3 self-start xl:grid-cols-[8fr_5fr] xl:self-stretch">
             {photos.map((p) => (
-              <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-lg lg:aspect-auto">
+              <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-lg xl:aspect-auto">
                 <img
                   src={p.src}
                   alt={p.alt}
