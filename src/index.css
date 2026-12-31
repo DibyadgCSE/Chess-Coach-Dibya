@@ -28,10 +28,6 @@
   --color-board: #1f7a4a;
   --color-board-dark: #18633c;
 
-  /* Gold: the main action on forest, and the coaching timeline. Never for text on light. */
-  --color-gold: #d8b263;
-  --color-gold-light: #e6c788;
-
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
@@ -65,7 +61,7 @@
   }
 
   .on-forest :focus-visible {
-    outline-color: var(--color-gold-light);
+    outline-color: var(--color-chalk);
   }
 
   ::selection {

@@ -30,7 +30,7 @@ export default function Navbar() {
           </ul>
           <a
             href="#contact"
-            className="btn hidden min-h-11 gap-1 bg-gold px-4 text-sm text-ink hover:bg-gold-light min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
+            className="btn hidden min-h-11 gap-1 bg-chalk px-4 text-sm text-ink hover:bg-white min-[375px]:inline-flex sm:px-4 sm:text-[0.9375rem]"
           >
             Apply<span className="hidden sm:inline">for coaching</span>
           </a>

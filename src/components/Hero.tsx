@@ -15,7 +15,7 @@ export default function Hero() {
               improve. Every plan is built from the player's own games.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" className="btn bg-gold text-ink hover:bg-gold-light">
+              <a href="#contact" className="btn bg-chalk text-ink hover:bg-white">
                 Apply for coaching
               </a>
               <a href="#results" className="btn border border-chalk/30 hover:bg-forest-raised">

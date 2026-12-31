@@ -74,7 +74,7 @@ Use `loading="lazy"` on all below-the-fold images to keep the page fast.
 
 Colors and fonts are defined once in `src/index.css` under `@theme`:
 - **Surfaces:** cool off-white, pale board-square green, deep forest
-- **Accents:** gold for the main action on dark green, board green on light backgrounds
+- **Accents:** off-white for the main action on dark green, board green on light backgrounds
 - **Fonts:** Bricolage Grotesque (headlines) + Instrument Sans (body), bundled through Fontsource
 
 The rating chart covers 400 to 2200. If a student goes outside that range, change `MIN` or `FILES` in `Results.tsx`.

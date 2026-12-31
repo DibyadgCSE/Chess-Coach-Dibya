@@ -16,10 +16,10 @@ export default function HowItWorks() {
             <li key={step.title} className="group relative pb-10 pl-8 last:pb-0 lg:pb-0 lg:pl-0 lg:pt-9">
               <span
                 aria-hidden
-                className="absolute bottom-0 left-[5px] top-2 w-0.5 bg-gold/40 lg:-right-8 lg:bottom-auto lg:left-0 lg:top-[5px] lg:h-0.5 lg:w-auto lg:group-last:right-0"
+                className="absolute bottom-0 left-[5px] top-2 w-0.5 bg-square/35 lg:-right-8 lg:bottom-auto lg:left-0 lg:top-[5px] lg:h-0.5 lg:w-auto lg:group-last:right-0"
               />
-              <span aria-hidden className="absolute left-0 top-2 h-3 w-3 rounded-full bg-gold lg:top-0" />
-              <p className="text-[0.9375rem] leading-6 text-gold-light">{step.when}</p>
+              <span aria-hidden className="absolute left-0 top-2 h-3 w-3 rounded-full bg-square lg:top-0" />
+              <p className="text-[0.9375rem] leading-6 text-square">{step.when}</p>
               <h3 className="mt-1 font-display text-2xl font-medium leading-8 lg:text-xl">{step.title}</h3>
               <p className="mt-2 max-w-[34rem] leading-6 text-chalk-soft">{step.text}</p>
             </li>
