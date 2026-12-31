@@ -33,7 +33,7 @@ export const students: Student[] = [
     ratingBefore: 1115,
     ratingAfter: 1369,
     ratingSystem: "USCF",
-    timeframe: "7 Months",
+    timeframe: "1+ Year",
     highlight: "National K-6 U800 champion",
   },
   {
