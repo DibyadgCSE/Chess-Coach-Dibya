@@ -58,7 +58,7 @@ export const students: Student[] = [
     ratingAfter: 877,
     ratingSystem: "USCF",
     timeframe: "3 Months",
-    highlight: "First tournament win",
+    highlight: "First tournament podium",
   },
   {
     name: "Agata S.",
