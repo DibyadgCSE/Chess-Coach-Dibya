@@ -18,6 +18,7 @@ export const site = {
     lichess: "https://lichess.org/@/chessrhythmofficial",
     youtube: "https://www.youtube.com/@chesscoachdibya",
     instagram: "https://instagram.com/chesscoachdibya",
+    facebook: "https://www.facebook.com/profile.php?id=61562512430422",
   },
 } as const;
 

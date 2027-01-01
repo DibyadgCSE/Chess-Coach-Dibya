@@ -6,6 +6,7 @@ const socialLinks = [
   { label: "Lichess", href: site.socials.lichess },
   { label: "YouTube", href: site.socials.youtube },
   { label: "Instagram", href: site.socials.instagram },
+  { label: "Facebook", href: site.socials.facebook },
 ];
 
 export default function Footer() {
