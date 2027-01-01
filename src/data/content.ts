@@ -52,6 +52,8 @@ export const about = {
 };
 
 export interface CoachingTrack {
+  /** One word shown beside the number. */
+  label: string;
   title: string;
   forWhom: string;
   description: string;
@@ -60,24 +62,26 @@ export interface CoachingTrack {
 
 export const coachingTracks: CoachingTrack[] = [
   {
+    label: "Competitive",
     title: "Tournament Prep",
-    forWhom: "Competitive juniors & club players",
-    description:
-      "A targeted plan to win games that matter with an opening repertoire, calculation, and competition mindset.",
-    points: ["Personal opening repertoire", "Calculation & endgame technique", "Pre-event game prep"],
+    forWhom: "Juniors & club players",
+    description: "Prepare for the games that matter with a personalized competitive training plan.",
+    points: ["Opening repertoire", "Calculation", "Endgames", "Tournament preparation"],
   },
   {
+    label: "Foundations",
     title: "Beginner Foundations",
     forWhom: "New & developing players",
     description:
-      "Build a rock-solid base with tactics, basic endgames, and the thinking habits that prevent blunders.",
-    points: ["Core tactical patterns", "Opening principles, not memorization", "Healthy thinking routine"],
+      "Develop the fundamentals, tactical awareness, and thinking habits to become a confident player.",
+    points: ["Tactics", "Opening principles", "Basic endgames", "Decision-making"],
   },
   {
+    label: "Improvement",
     title: "Adult Improver",
     forWhom: "Returning & ambitious adults",
     description:
-      "Break long-standing plateaus with a focused, time-efficient plan built around your real games.",
-    points: ["Game-based diagnosis", "Time-smart study plan", "Realistic rating roadmap"],
+      "Identify what's holding you back and follow a focused improvement plan that fits your schedule.",
+    points: ["Game analysis", "Study planning", "Rating goals", "Progress tracking"],
   },
 ];
