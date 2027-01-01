@@ -1,6 +1,6 @@
 /**
  * Global site configuration.
- * Edit these values to update contact details, headline stats, and links.
+ * Edit these values to update contact details and links.
  */
 export const site = {
   coachName: "Dibya",
@@ -11,25 +11,21 @@ export const site = {
   whatsappNumber: "8801974863200",
   whatsappMessage: "Hi Dibya, I'm interested in chess coaching. Could you tell me more?",
 
-  email: "chessrhythmofficial@gmail.com",
+  email: "chesscoachdibya@gmail.com",
 
   socials: {
-    chesscom: "https://www.chess.com/member/chessrhythmofficial",
-    lichess: "https://lichess.org/@/chessrhythmofficial",
-    youtube: "https://youtube.com/@chessrhythmacademy",
+    youtube: "https://www.youtube.com/@chesscoachdibya",
     instagram: "https://instagram.com/chesscoachdibya",
+    facebook: "https://www.facebook.com/profile.php?id=61562512430422",
   },
-
-  // Headline stats shown in the hero / success banner.
-  stats: [
-    { value: "10+", label: "Years Experience" },
-    { value: "150+", label: "Students mentored" },
-    { value: "4,800+", label: "Rating points gained" },
-    { value: "60+", label: "Tournament podiums" },
-  ],
 } as const;
 
 /** Builds a wa.me deep link with a pre-filled message. */
 export function whatsappLink(message: string = site.whatsappMessage): string {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Builds a mailto link with a pre-filled subject and message. */
+export function emailLink(message: string, subject = "Chess coaching"): string {
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
