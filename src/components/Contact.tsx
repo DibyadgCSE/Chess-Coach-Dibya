@@ -2,18 +2,6 @@ import { useState } from "react";
 import { coachingTracks } from "../data/content";
 import { emailLink, site, whatsappLink } from "../data/site";
 
-const zones = ["Eastern", "Central", "Mountain", "Pacific", "Alaska", "Hawaii", "Outside the US"];
-
-/** Best guess from the visitor's browser. They can change it. */
-function guessZone(): string {
-  const now = new Date();
-  const name =
-    new Intl.DateTimeFormat("en-US", { timeZoneName: "longGeneric" })
-      .formatToParts(now)
-      .find((p) => p.type === "timeZoneName")?.value ?? "";
-  return zones.find((z) => name === `${z} Time` || name === `${z} Standard Time` || name.startsWith(`${z}-`)) ?? "";
-}
-
 interface ContactProps {
   program: string;
   onProgramChange: (program: string) => void;
@@ -26,14 +14,14 @@ interface ContactProps {
 export default function Contact({ program, onProgramChange }: ContactProps) {
   const [player, setPlayer] = useState("My child");
   const [rating, setRating] = useState("");
-  const [zone, setZone] = useState(guessZone);
+  const [country, setCountry] = useState("");
   const [goal, setGoal] = useState("");
 
   const details = [
     `Who it's for: ${player}`,
+    country && `Country: ${country}`,
     rating && `Current rating: ${rating}`,
     program && `Program: ${program}`,
-    zone && `Time zone: ${zone}`,
     goal && `Goal: ${goal}`,
   ]
     .filter(Boolean)
@@ -106,15 +94,16 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
               />
             </div>
             <div>
-              <label htmlFor="zone" className={label}>
-                Time zone
+              <label htmlFor="country" className={label}>
+                Country
               </label>
-              <select id="zone" value={zone} onChange={(e) => setZone(e.target.value)} className="field">
-                <option value="">Choose one</option>
-                {zones.map((z) => (
-                  <option key={z}>{z}</option>
-                ))}
-              </select>
+              <input
+                id="country"
+                autoComplete="country-name"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                className="field"
+              />
             </div>
           </div>
 
