@@ -14,7 +14,7 @@ export const credentials: Credential[] = [
   { label: "Students mentored", detail: "130+" },
   { label: "Student tournament podiums", detail: "75+" },
   { label: "FIDE classical rating", detail: "2081" },
-  { label: "National ranking", detail: "#33" },
+  { label: "National ranking, Bangladesh", detail: "#33" },
 ];
 
 /** The "How it works" timeline. */
@@ -45,7 +45,7 @@ export const about = {
   heading: "A competitive player who coaches from experience",
   // Wrap phrases in **double asterisks** to render them bold (see About.tsx).
   paragraphs: [
-    "I'm Dibya, a 2000+ FIDE-rated chess player with years of competitive tournament experience. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **divisional and district champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
+    "I'm Dibya, a FIDE-rated chess player with a peak classical rating of **2081** and years of competitive tournament experience. Throughout my journey, I finished as the **Under-18 National Runner-up**, became a **divisional and district champion**, and qualified for numerous national championships. Along the way, I had the opportunity to face and defeat many titled players, experiences that shaped my understanding of competitive chess.",
     "Behind those achievements were countless hours of preparation, difficult losses, rating plateaus, and lessons that no book could teach. Competing at a high level gave me a practical understanding of what it took to improve and perform under pressure.",
     "Today, I bring those experiences into my coaching. My goal is to help ambitious players avoid common mistakes, train with purpose, and develop the understanding and confidence needed to succeed in competitive chess.",
   ],
