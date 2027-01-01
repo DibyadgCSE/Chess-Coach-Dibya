@@ -39,10 +39,6 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
             Tell me about the player, their current level, and what they hope to achieve. I'll
             personally review your details and get back to you to discuss the right coaching approach.
           </p>
-          <p className="mt-6 max-w-[30rem] border-t border-chalk/20 pt-6 text-[0.9375rem] leading-6 text-chalk-soft">
-            Coaching availability depends on scheduling compatibility and individual fit. I'm currently
-            prioritizing students from selected international markets.
-          </p>
           <p className="mt-6 text-[0.9375rem] leading-6 text-chalk-soft">Prefer to write to me directly?</p>
           <ul className="text-[0.9375rem]">
             <li>
