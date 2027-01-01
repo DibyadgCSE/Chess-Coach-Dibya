@@ -2,8 +2,6 @@ import Wordmark from "./Wordmark";
 import { site } from "../data/site";
 
 const socialLinks = [
-  { label: "Chess.com", href: site.socials.chesscom },
-  { label: "Lichess", href: site.socials.lichess },
   { label: "YouTube", href: site.socials.youtube },
   { label: "Instagram", href: site.socials.instagram },
   { label: "Facebook", href: site.socials.facebook },
