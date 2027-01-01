@@ -141,9 +141,6 @@ export default function Contact({ program, onProgramChange }: ContactProps) {
               Continue in WhatsApp
             </a>
           </div>
-          <p className="mt-4 text-sm leading-5 text-muted">
-            Your message opens ready to send. This page doesn't store anything you type.
-          </p>
         </form>
       </div>
     </section>
