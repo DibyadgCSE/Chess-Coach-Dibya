@@ -11,12 +11,12 @@ export const site = {
   whatsappNumber: "8801974863200",
   whatsappMessage: "Hi Dibya, I'm interested in chess coaching. Could you tell me more?",
 
-  email: "chessrhythmofficial@gmail.com",
+  email: "chesscoachdibya@gmail.com",
 
   socials: {
     chesscom: "https://www.chess.com/member/chessrhythmofficial",
     lichess: "https://lichess.org/@/chessrhythmofficial",
-    youtube: "https://youtube.com/@chessrhythmacademy",
+    youtube: "https://www.youtube.com/@chesscoachdibya",
     instagram: "https://instagram.com/chesscoachdibya",
   },
 } as const;
