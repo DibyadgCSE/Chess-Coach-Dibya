@@ -27,6 +27,6 @@ export function whatsappLink(message: string = site.whatsappMessage): string {
 }
 
 /** Builds a mailto link with a pre-filled subject and message. */
-export function emailLink(message: string): string {
-  return `mailto:${site.email}?subject=${encodeURIComponent("Chess coaching")}&body=${encodeURIComponent(message)}`;
+export function emailLink(message: string, subject = "Chess coaching"): string {
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }

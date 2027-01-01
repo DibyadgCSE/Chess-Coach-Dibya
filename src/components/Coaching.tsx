@@ -44,10 +44,10 @@ export default function Coaching({ onChoose }: { onChoose: (program: string) => 
               <a
                 href="#contact"
                 onClick={() => onChoose(track.title)}
-                aria-label={`Explore program: ${track.title}`}
+                aria-label={`Get Started: ${track.title}`}
                 className="inline-flex items-center gap-2 justify-self-start font-medium text-board after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-board"
               >
-                Explore program
+                Get Started
                 <svg
                   viewBox="0 0 16 16"
                   aria-hidden

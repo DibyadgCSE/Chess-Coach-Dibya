@@ -16,7 +16,7 @@ export default function Hero() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className="btn bg-chalk text-ink hover:bg-white">
-                Apply for coaching
+                Work With Me
               </a>
               <a href="#results" className="btn border border-chalk/30 hover:bg-forest-raised">
                 See student results
